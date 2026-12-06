@@ -1,0 +1,3603 @@
+{
+  "schema_version": "1.0",
+  "title": "知维 · 写实纯电概念车结构探索",
+  "coordinate_system": {
+    "up": "+Y",
+    "front": "-X",
+    "left": "+Z",
+    "units": "meters"
+  },
+  "scope": "公开授权的写实概念车车体与座舱，结合自行建模的通用纯电双电机内部系统。原资产的 Engine 与 Axles 已移除。内部布置、尺寸与连接为教学示意，不代表量产车型装配数据。",
+  "systems": [
+    {
+      "id": "energy",
+      "name": "动力电池与能源",
+      "en": "ENERGY & CHARGING",
+      "color": "#53c9e7",
+      "icon": "battery",
+      "intro": "从电芯到电池包，连接储能、监测、配电与充电。"
+    },
+    {
+      "id": "drive",
+      "name": "电驱动系统",
+      "en": "ELECTRIC DRIVE",
+      "color": "#7ba5ff",
+      "icon": "motor",
+      "intro": "电机、逆变器与减速传动机构，共同将电能转化为车轮的运动。"
+    },
+    {
+      "id": "control",
+      "name": "整车控制与感知",
+      "en": "CONTROL & SENSING",
+      "color": "#b6a0f7",
+      "icon": "chip",
+      "intro": "控制器接收踏板与传感器信息，协调驱动、充电与整车状态。"
+    },
+    {
+      "id": "thermal",
+      "name": "热管理系统",
+      "en": "THERMAL MANAGEMENT",
+      "color": "#55d4b2",
+      "icon": "thermal",
+      "intro": "通过冷却回路、制冷回路和加热部件，管理电池、电驱与座舱的温度。"
+    },
+    {
+      "id": "chassis",
+      "name": "底盘与行驶系统",
+      "en": "CHASSIS & DYNAMICS",
+      "color": "#edba78",
+      "icon": "wheel",
+      "intro": "车轮、悬架、转向与制动系统，连接车辆与路面。"
+    },
+    {
+      "id": "body",
+      "name": "车身与外饰",
+      "en": "BODY & EXTERIOR",
+      "color": "#a9c3dd",
+      "icon": "body",
+      "intro": "覆盖件、玻璃、车门和车灯构成整车外形，并为内部结构提供保护。"
+    },
+    {
+      "id": "cabin",
+      "name": "座舱与人机交互",
+      "en": "CABIN & INTERACTION",
+      "color": "#d7a58f",
+      "icon": "seat",
+      "intro": "座椅、仪表与操作界面，让人与车辆建立联系。"
+    },
+    {
+      "id": "electrical",
+      "name": "低压电气与线束",
+      "en": "LOW-VOLTAGE ELECTRICAL",
+      "color": "#e5ce70",
+      "icon": "bolt",
+      "intro": "低压电源、配电、车身控制与线束，支持整车电子设备运行。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bosch — Battery electric drives",
+      "url": "https://www.bosch-mobility.com/en/solutions/powertrain/battery-electric/"
+    },
+    {
+      "title": "Bosch — Vehicle control unit",
+      "url": "https://www.bosch-mobility.com/en/solutions/control-units/vehicle-control-unit/"
+    },
+    {
+      "title": "TI — HEV/EV OBC & DC/DC converter",
+      "url": "https://www.ti.com/en-us/applications/automotive/hev-ev-powertrain/hevev-obc-dc-dc-converter"
+    }
+  ],
+  "parts": [
+    {
+      "id": "battery-tray",
+      "knowledge_id": "battery-tray",
+      "model_object": "battery-tray",
+      "title": "动力电池包下壳体",
+      "english_name": "BATTERY PACK TRAY",
+      "system_id": "energy",
+      "description": "承载电池模组，并提供机械固定与底部防护。此处展示通用底盘电池包的结构位置。",
+      "related_ids": [
+        "battery-module-01",
+        "battery-lid",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "机械防护",
+        "密封",
+        "轻量化"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0,
+        0.2888,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        -0.015,
+        0
+      ]
+    },
+    {
+      "id": "battery-lid",
+      "knowledge_id": "battery-lid",
+      "model_object": "battery-lid",
+      "title": "电池包上盖",
+      "english_name": "BATTERY PACK COVER",
+      "system_id": "energy",
+      "description": "封闭电池包顶部，与下壳体共同构成电池包外部防护结构。展开时可以观察内部模组。",
+      "related_ids": [
+        "battery-tray",
+        "battery-module-01"
+      ],
+      "tags": [
+        "包体结构",
+        "防护"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0,
+        0.4712,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.8,
+        0
+      ]
+    },
+    {
+      "id": "battery-module-01",
+      "knowledge_id": "battery-module-01",
+      "model_object": "battery-module-01",
+      "title": "电池模组 01",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.0050000000000001,
+        0.35719999999999996,
+        -0.47
+      ],
+      "exploded_offset": [
+        -0.15000000000000002,
+        0.17,
+        -0.12
+      ]
+    },
+    {
+      "id": "battery-module-02",
+      "knowledge_id": "battery-module-02",
+      "model_object": "battery-module-02",
+      "title": "电池模组 02",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.0050000000000001,
+        0.35719999999999996,
+        0
+      ],
+      "exploded_offset": [
+        -0.15000000000000002,
+        0.17,
+        0
+      ]
+    },
+    {
+      "id": "battery-module-03",
+      "knowledge_id": "battery-module-03",
+      "model_object": "battery-module-03",
+      "title": "电池模组 03",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.0050000000000001,
+        0.35719999999999996,
+        0.47
+      ],
+      "exploded_offset": [
+        -0.15000000000000002,
+        0.17,
+        0.12
+      ]
+    },
+    {
+      "id": "battery-module-04",
+      "knowledge_id": "battery-module-04",
+      "model_object": "battery-module-04",
+      "title": "电池模组 04",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.335,
+        0.35719999999999996,
+        -0.47
+      ],
+      "exploded_offset": [
+        -0.05,
+        0.17,
+        -0.12
+      ]
+    },
+    {
+      "id": "battery-module-05",
+      "knowledge_id": "battery-module-05",
+      "model_object": "battery-module-05",
+      "title": "电池模组 05",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.335,
+        0.35719999999999996,
+        0
+      ],
+      "exploded_offset": [
+        -0.05,
+        0.17,
+        0
+      ]
+    },
+    {
+      "id": "battery-module-06",
+      "knowledge_id": "battery-module-06",
+      "model_object": "battery-module-06",
+      "title": "电池模组 06",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.335,
+        0.35719999999999996,
+        0.47
+      ],
+      "exploded_offset": [
+        -0.05,
+        0.17,
+        0.12
+      ]
+    },
+    {
+      "id": "battery-module-07",
+      "knowledge_id": "battery-module-07",
+      "model_object": "battery-module-07",
+      "title": "电池模组 07",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.335,
+        0.35719999999999996,
+        -0.47
+      ],
+      "exploded_offset": [
+        0.05,
+        0.17,
+        -0.12
+      ]
+    },
+    {
+      "id": "battery-module-08",
+      "knowledge_id": "battery-module-08",
+      "model_object": "battery-module-08",
+      "title": "电池模组 08",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.335,
+        0.35719999999999996,
+        0
+      ],
+      "exploded_offset": [
+        0.05,
+        0.17,
+        0
+      ]
+    },
+    {
+      "id": "battery-module-09",
+      "knowledge_id": "battery-module-09",
+      "model_object": "battery-module-09",
+      "title": "电池模组 09",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.335,
+        0.35719999999999996,
+        0.47
+      ],
+      "exploded_offset": [
+        0.05,
+        0.17,
+        0.12
+      ]
+    },
+    {
+      "id": "battery-module-10",
+      "knowledge_id": "battery-module-10",
+      "model_object": "battery-module-10",
+      "title": "电池模组 10",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.0050000000000001,
+        0.35719999999999996,
+        -0.47
+      ],
+      "exploded_offset": [
+        0.15000000000000002,
+        0.17,
+        -0.12
+      ]
+    },
+    {
+      "id": "battery-module-11",
+      "knowledge_id": "battery-module-11",
+      "model_object": "battery-module-11",
+      "title": "电池模组 11",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.0050000000000001,
+        0.35719999999999996,
+        0
+      ],
+      "exploded_offset": [
+        0.15000000000000002,
+        0.17,
+        0
+      ]
+    },
+    {
+      "id": "battery-module-12",
+      "knowledge_id": "battery-module-12",
+      "model_object": "battery-module-12",
+      "title": "电池模组 12",
+      "english_name": "BATTERY MODULE",
+      "system_id": "energy",
+      "description": "由多个电芯及连接、固定部件组成。图中模组数量和电芯排列用于说明层级关系，不代表某一量产车型。",
+      "related_ids": [
+        "battery-cell",
+        "bms",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电芯组合",
+        "汇流连接",
+        "采样"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.0050000000000001,
+        0.35719999999999996,
+        0.47
+      ],
+      "exploded_offset": [
+        0.15000000000000002,
+        0.17,
+        0.12
+      ]
+    },
+    {
+      "id": "battery-cell",
+      "knowledge_id": "battery-cell",
+      "model_object": "battery-cell",
+      "title": "方形电芯（示例）",
+      "english_name": "PRISMATIC CELL",
+      "system_id": "energy",
+      "description": "电池中储存并释放电能的基本单元。这里选出一个方形电芯，便于单独观察其外壳与极柱。",
+      "related_ids": [
+        "battery-module-01",
+        "cell-monitor",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "电化学",
+        "正负极",
+        "储能单元"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.2614999999999998,
+        0.37088,
+        -0.47
+      ],
+      "exploded_offset": [
+        -0.32,
+        0.64,
+        -0.34
+      ]
+    },
+    {
+      "id": "bms",
+      "knowledge_id": "bms",
+      "model_object": "bms",
+      "title": "电池管理系统 BMS",
+      "english_name": "BATTERY MANAGEMENT SYSTEM",
+      "system_id": "energy",
+      "description": "结合电压、电流、温度等信息监测电池状态，并参与电池保护与充放电管理。",
+      "related_ids": [
+        "cell-monitor",
+        "battery-current-sensor",
+        "battery-temp-sensor",
+        "vcu"
+      ],
+      "tags": [
+        "状态监测",
+        "电池保护",
+        "管理策略"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.22,
+        0.3952,
+        -0.5
+      ],
+      "exploded_offset": [
+        0.5,
+        0.48,
+        -0.7
+      ]
+    },
+    {
+      "id": "cell-monitor",
+      "knowledge_id": "cell-monitor",
+      "model_object": "cell-monitor",
+      "title": "电芯采样与均衡板",
+      "english_name": "CELL MONITORING UNIT",
+      "system_id": "energy",
+      "description": "采集电芯相关信息，并与电池管理系统协同。示意板用于区分电芯采样与整包管理的层级。",
+      "related_ids": [
+        "bms",
+        "battery-cell"
+      ],
+      "tags": [
+        "电压采样",
+        "均衡"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.3,
+        0.44079999999999997,
+        -0.68
+      ],
+      "exploded_offset": [
+        0.1,
+        0.42919999999999997,
+        -0.38
+      ]
+    },
+    {
+      "id": "hv-junction",
+      "knowledge_id": "hv-junction",
+      "model_object": "hv-junction",
+      "title": "高压配电盒 PDU",
+      "english_name": "HIGH-VOLTAGE DISTRIBUTION",
+      "system_id": "energy",
+      "description": "为电驱动、充电与其他高压用电部件提供配电连接。实际集成形式随车型架构而变化。",
+      "related_ids": [
+        "hv-contactor",
+        "front-inverter",
+        "obc",
+        "dc-dc"
+      ],
+      "tags": [
+        "高压配电",
+        "电气连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.21,
+        0.42560000000000003,
+        0.55
+      ],
+      "exploded_offset": [
+        -0.22,
+        0.33059999999999995,
+        0.34
+      ]
+    },
+    {
+      "id": "hv-contactor",
+      "knowledge_id": "hv-contactor",
+      "model_object": "hv-contactor",
+      "title": "高压接触器组",
+      "english_name": "HIGH-VOLTAGE CONTACTORS",
+      "system_id": "energy",
+      "description": "用于受控接通或断开高压回路。图中以两个代表性接触器展示器件形态。",
+      "related_ids": [
+        "hv-junction",
+        "hv-fuse",
+        "bms"
+      ],
+      "tags": [
+        "高压通断",
+        "保护"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.22,
+        0.40280000000000005,
+        0.23
+      ],
+      "exploded_offset": [
+        -0.1,
+        0.377,
+        0.38
+      ]
+    },
+    {
+      "id": "hv-fuse",
+      "knowledge_id": "hv-fuse",
+      "model_object": "hv-fuse",
+      "title": "高压熔断器",
+      "english_name": "HIGH-VOLTAGE FUSE",
+      "system_id": "energy",
+      "description": "高压回路的保护部件之一。这里单独展示其与配电部件之间的位置关系。",
+      "related_ids": [
+        "hv-junction",
+        "hv-contactor"
+      ],
+      "tags": [
+        "回路保护"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.19,
+        0.42560000000000003,
+        0.06
+      ],
+      "exploded_offset": [
+        -0.18,
+        0.4755999999999999,
+        0.2
+      ]
+    },
+    {
+      "id": "service-disconnect",
+      "knowledge_id": "service-disconnect",
+      "model_object": "service-disconnect",
+      "title": "维修断开装置 MSD",
+      "english_name": "SERVICE DISCONNECT",
+      "system_id": "energy",
+      "description": "用于高压系统维修隔离的结构示意。此模型用于辨认部件，不包含维修操作步骤。",
+      "related_ids": [
+        "battery-tray",
+        "hv-junction"
+      ],
+      "tags": [
+        "高压系统",
+        "维修隔离"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.8,
+        0.4332,
+        0.66
+      ],
+      "exploded_offset": [
+        0.2,
+        0.46399999999999997,
+        0.4
+      ]
+    },
+    {
+      "id": "obc",
+      "knowledge_id": "obc",
+      "model_object": "obc",
+      "title": "车载充电机 OBC",
+      "english_name": "ON-BOARD CHARGER",
+      "system_id": "energy",
+      "description": "在交流充电时将输入电能转换为适合电池充电的直流电。直流快充具有不同的能量路径。",
+      "related_ids": [
+        "ac-charge-port",
+        "dc-charge-port",
+        "battery-tray"
+      ],
+      "tags": [
+        "交流充电",
+        "电能转换"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.6,
+        0.6232,
+        -0.28
+      ],
+      "exploded_offset": [
+        0.55,
+        0.377,
+        -0.4
+      ]
+    },
+    {
+      "id": "dc-dc",
+      "knowledge_id": "dc-dc",
+      "model_object": "dc-dc",
+      "title": "高压转低压 DC/DC",
+      "english_name": "HV / LV DC-DC CONVERTER",
+      "system_id": "energy",
+      "description": "将高压电池侧电能转换为低压电气系统使用的电源。这里以独立部件示意，实际也可集成。",
+      "related_ids": [
+        "lv-battery",
+        "hv-junction",
+        "lv-fusebox"
+      ],
+      "tags": [
+        "低压供电",
+        "电能转换"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.65,
+        0.684,
+        0.45
+      ],
+      "exploded_offset": [
+        -0.132,
+        0.10439999999999999,
+        0.1125
+      ]
+    },
+    {
+      "id": "ac-charge-port",
+      "knowledge_id": "ac-charge-port",
+      "model_object": "ac-charge-port",
+      "title": "交流充电接口",
+      "english_name": "AC CHARGING INLET",
+      "system_id": "energy",
+      "description": "交流充电的车辆侧输入接口，通过车载充电机连接充电路径。插孔外形为通用教学示意。",
+      "related_ids": [
+        "obc",
+        "dc-charge-port"
+      ],
+      "tags": [
+        "交流输入",
+        "充电连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.83,
+        1.02,
+        1.08
+      ],
+      "exploded_offset": [
+        0.25,
+        0.25,
+        0.7
+      ]
+    },
+    {
+      "id": "dc-charge-port",
+      "knowledge_id": "dc-charge-port",
+      "model_object": "dc-charge-port",
+      "title": "直流快充接口",
+      "english_name": "DC FAST-CHARGING INLET",
+      "system_id": "energy",
+      "description": "车辆侧的直流充电连接部件。直流充电由外部设备提供直流电，并与电池管理等系统协同。",
+      "related_ids": [
+        "bms",
+        "hv-junction",
+        "ac-charge-port"
+      ],
+      "tags": [
+        "直流充电",
+        "充电协同"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.83,
+        0.91,
+        1.08
+      ],
+      "exploded_offset": [
+        0.25,
+        0.25,
+        0.7
+      ]
+    },
+    {
+      "id": "hv-cable-front",
+      "knowledge_id": "hv-cable-front",
+      "model_object": "hv-cable-front",
+      "title": "前部高压线束",
+      "english_name": "FRONT HV HARNESS",
+      "system_id": "energy",
+      "description": "高压电池配电与前部电驱部件之间的连接示意。橙色用于识别高压电气连接。",
+      "related_ids": [
+        "hv-junction",
+        "front-inverter"
+      ],
+      "tags": [
+        "高压连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0,
+        0,
+        0
+      ],
+      "exploded_offset": [
+        -0.25,
+        0.145,
+        0.15
+      ]
+    },
+    {
+      "id": "hv-cable-rear",
+      "knowledge_id": "hv-cable-rear",
+      "model_object": "hv-cable-rear",
+      "title": "后部高压线束",
+      "english_name": "REAR HV HARNESS",
+      "system_id": "energy",
+      "description": "连接后部电驱与充电区域的高压线束示意。布线用于展示结构关系。",
+      "related_ids": [
+        "rear-inverter",
+        "dc-charge-port",
+        "battery-tray"
+      ],
+      "tags": [
+        "高压连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0,
+        0,
+        0
+      ],
+      "exploded_offset": [
+        0.3,
+        0.145,
+        0.2
+      ]
+    },
+    {
+      "id": "front-motor",
+      "knowledge_id": "front-motor",
+      "model_object": "front-motor",
+      "title": "前驱动电机",
+      "english_name": "FRONT TRACTION MOTOR",
+      "system_id": "drive",
+      "description": "将电能转化为机械能，驱动车轮；在适当工况下也可参与能量回收。外部壳体与轴端可独立观察。",
+      "related_ids": [
+        "front-inverter",
+        "front-reducer",
+        "vcu"
+      ],
+      "tags": [
+        "电磁转换",
+        "驱动力",
+        "能量回收"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.5092,
+        -0.12
+      ],
+      "exploded_offset": [
+        -0.7,
+        0.1392,
+        -0.072
+      ]
+    },
+    {
+      "id": "front-inverter",
+      "knowledge_id": "front-inverter",
+      "model_object": "front-inverter",
+      "title": "前电机控制器 / 逆变器",
+      "english_name": "FRONT TRACTION INVERTER",
+      "system_id": "drive",
+      "description": "根据控制需求调节驱动电机的供电。此处拆开表示，便于区分电机本体与控制电力电子部件。",
+      "related_ids": [
+        "front-motor",
+        "hv-junction",
+        "vcu"
+      ],
+      "tags": [
+        "功率电子",
+        "电机控制",
+        "逆变"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.7448,
+        -0.08
+      ],
+      "exploded_offset": [
+        -0.7,
+        0.1392,
+        -0.048
+      ]
+    },
+    {
+      "id": "front-reducer",
+      "knowledge_id": "front-reducer",
+      "model_object": "front-reducer",
+      "title": "前减速器",
+      "english_name": "FRONT REDUCTION GEAR",
+      "system_id": "drive",
+      "description": "通过齿轮传动匹配电机与车轮的转速和扭矩需求。外形为简化壳体示意。",
+      "related_ids": [
+        "front-motor",
+        "front-differential"
+      ],
+      "tags": [
+        "齿轮传动",
+        "转速匹配"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.5092,
+        0.24
+      ],
+      "exploded_offset": [
+        -0.7,
+        0.1392,
+        0.144
+      ]
+    },
+    {
+      "id": "front-differential",
+      "knowledge_id": "front-differential",
+      "model_object": "front-differential",
+      "title": "前差速机构",
+      "english_name": "FRONT DIFFERENTIAL",
+      "system_id": "drive",
+      "description": "允许同一车轴左右车轮在转弯等情形下具有不同转速。实际可与减速器集成。",
+      "related_ids": [
+        "front-reducer",
+        "front-halfshaft-left",
+        "front-halfshaft-right"
+      ],
+      "tags": [
+        "差速",
+        "车轴传动"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.4332,
+        0.03
+      ],
+      "exploded_offset": [
+        -0.7,
+        0.1392,
+        0.018
+      ]
+    },
+    {
+      "id": "front-halfshaft-right",
+      "knowledge_id": "front-halfshaft-right",
+      "model_object": "front-halfshaft-right",
+      "title": "前右驱动半轴",
+      "english_name": "DRIVE HALF-SHAFT",
+      "system_id": "drive",
+      "description": "将差速机构输出的机械动力传递到车轮，端部万向节适应悬架与转向引起的相对运动。",
+      "related_ids": [
+        "front-differential",
+        "wheel-front-right"
+      ],
+      "tags": [
+        "动力传递",
+        "万向节"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.42560000000000003,
+        -0.61
+      ],
+      "exploded_offset": [
+        -0.7,
+        0.1392,
+        -0.366
+      ]
+    },
+    {
+      "id": "front-halfshaft-left",
+      "knowledge_id": "front-halfshaft-left",
+      "model_object": "front-halfshaft-left",
+      "title": "前左驱动半轴",
+      "english_name": "DRIVE HALF-SHAFT",
+      "system_id": "drive",
+      "description": "将差速机构输出的机械动力传递到车轮，端部万向节适应悬架与转向引起的相对运动。",
+      "related_ids": [
+        "front-differential",
+        "wheel-front-left"
+      ],
+      "tags": [
+        "动力传递",
+        "万向节"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.42560000000000003,
+        0.61
+      ],
+      "exploded_offset": [
+        -0.7,
+        0.1392,
+        0.366
+      ]
+    },
+    {
+      "id": "rear-motor",
+      "knowledge_id": "rear-motor",
+      "model_object": "rear-motor",
+      "title": "后驱动电机",
+      "english_name": "REAR TRACTION MOTOR",
+      "system_id": "drive",
+      "description": "将电能转化为机械能，驱动车轮；在适当工况下也可参与能量回收。外部壳体与轴端可独立观察。",
+      "related_ids": [
+        "rear-inverter",
+        "rear-reducer",
+        "vcu"
+      ],
+      "tags": [
+        "电磁转换",
+        "驱动力",
+        "能量回收"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.5092,
+        -0.12
+      ],
+      "exploded_offset": [
+        0.7,
+        0.1392,
+        -0.072
+      ]
+    },
+    {
+      "id": "rear-inverter",
+      "knowledge_id": "rear-inverter",
+      "model_object": "rear-inverter",
+      "title": "后电机控制器 / 逆变器",
+      "english_name": "REAR TRACTION INVERTER",
+      "system_id": "drive",
+      "description": "根据控制需求调节驱动电机的供电。此处拆开表示，便于区分电机本体与控制电力电子部件。",
+      "related_ids": [
+        "rear-motor",
+        "hv-junction",
+        "vcu"
+      ],
+      "tags": [
+        "功率电子",
+        "电机控制",
+        "逆变"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.7448,
+        -0.08
+      ],
+      "exploded_offset": [
+        0.7,
+        0.1392,
+        -0.048
+      ]
+    },
+    {
+      "id": "rear-reducer",
+      "knowledge_id": "rear-reducer",
+      "model_object": "rear-reducer",
+      "title": "后减速器",
+      "english_name": "REAR REDUCTION GEAR",
+      "system_id": "drive",
+      "description": "通过齿轮传动匹配电机与车轮的转速和扭矩需求。外形为简化壳体示意。",
+      "related_ids": [
+        "rear-motor",
+        "rear-differential"
+      ],
+      "tags": [
+        "齿轮传动",
+        "转速匹配"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.5092,
+        0.24
+      ],
+      "exploded_offset": [
+        0.7,
+        0.1392,
+        0.144
+      ]
+    },
+    {
+      "id": "rear-differential",
+      "knowledge_id": "rear-differential",
+      "model_object": "rear-differential",
+      "title": "后差速机构",
+      "english_name": "REAR DIFFERENTIAL",
+      "system_id": "drive",
+      "description": "允许同一车轴左右车轮在转弯等情形下具有不同转速。实际可与减速器集成。",
+      "related_ids": [
+        "rear-reducer",
+        "rear-halfshaft-left",
+        "rear-halfshaft-right"
+      ],
+      "tags": [
+        "差速",
+        "车轴传动"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.4332,
+        0.03
+      ],
+      "exploded_offset": [
+        0.7,
+        0.1392,
+        0.018
+      ]
+    },
+    {
+      "id": "rear-halfshaft-right",
+      "knowledge_id": "rear-halfshaft-right",
+      "model_object": "rear-halfshaft-right",
+      "title": "后右驱动半轴",
+      "english_name": "DRIVE HALF-SHAFT",
+      "system_id": "drive",
+      "description": "将差速机构输出的机械动力传递到车轮，端部万向节适应悬架与转向引起的相对运动。",
+      "related_ids": [
+        "rear-differential",
+        "wheel-rear-right"
+      ],
+      "tags": [
+        "动力传递",
+        "万向节"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.42560000000000003,
+        -0.61
+      ],
+      "exploded_offset": [
+        0.7,
+        0.1392,
+        -0.366
+      ]
+    },
+    {
+      "id": "rear-halfshaft-left",
+      "knowledge_id": "rear-halfshaft-left",
+      "model_object": "rear-halfshaft-left",
+      "title": "后左驱动半轴",
+      "english_name": "DRIVE HALF-SHAFT",
+      "system_id": "drive",
+      "description": "将差速机构输出的机械动力传递到车轮，端部万向节适应悬架与转向引起的相对运动。",
+      "related_ids": [
+        "rear-differential",
+        "wheel-rear-left"
+      ],
+      "tags": [
+        "动力传递",
+        "万向节"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.42560000000000003,
+        0.61
+      ],
+      "exploded_offset": [
+        0.7,
+        0.1392,
+        0.366
+      ]
+    },
+    {
+      "id": "vcu",
+      "knowledge_id": "vcu",
+      "model_object": "vcu",
+      "title": "整车控制器 VCU",
+      "english_name": "VEHICLE CONTROL UNIT",
+      "system_id": "control",
+      "description": "接收驾驶需求与车辆状态，协调驱动、能量及其他整车功能。功能分配会随电子电气架构变化。",
+      "related_ids": [
+        "accelerator-pedal",
+        "brake-pedal",
+        "front-inverter",
+        "bms"
+      ],
+      "tags": [
+        "扭矩协调",
+        "整车状态",
+        "控制策略"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.89,
+        0.7904,
+        -0.12
+      ],
+      "exploded_offset": [
+        -0.1424,
+        0.53592,
+        -0.45
+      ]
+    },
+    {
+      "id": "gateway",
+      "knowledge_id": "gateway",
+      "model_object": "gateway",
+      "title": "车载网络网关",
+      "english_name": "VEHICLE NETWORK GATEWAY",
+      "system_id": "control",
+      "description": "连接不同车载网络或控制域，为控制器之间的信息交换提供通道。",
+      "related_ids": [
+        "vcu",
+        "can-harness",
+        "body-controller"
+      ],
+      "tags": [
+        "通信",
+        "网络连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.65,
+        0.8208000000000001,
+        0.3
+      ],
+      "exploded_offset": [
+        -0.10400000000000001,
+        0.5568,
+        0.45
+      ]
+    },
+    {
+      "id": "steering-angle-sensor",
+      "knowledge_id": "steering-angle-sensor",
+      "model_object": "steering-angle-sensor",
+      "title": "转向角传感器",
+      "english_name": "STEERING ANGLE SENSOR",
+      "system_id": "control",
+      "description": "检测转向相关角度，为车辆控制功能提供输入信息。",
+      "related_ids": [
+        "steering-column",
+        "steering-wheel",
+        "vcu"
+      ],
+      "tags": [
+        "角度检测",
+        "驾驶状态"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.15,
+        0.79,
+        0
+      ],
+      "exploded_offset": [
+        -0.0688,
+        0.57536,
+        0.45
+      ]
+    },
+    {
+      "id": "battery-current-sensor",
+      "knowledge_id": "battery-current-sensor",
+      "model_object": "battery-current-sensor",
+      "title": "电池电流传感器",
+      "english_name": "BATTERY CURRENT SENSOR",
+      "system_id": "control",
+      "description": "测量电池回路电流，为状态估计、监测与保护提供信息。",
+      "related_ids": [
+        "bms",
+        "hv-junction"
+      ],
+      "tags": [
+        "电流检测",
+        "状态估计"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.12,
+        0.41040000000000004,
+        -0.12
+      ],
+      "exploded_offset": [
+        -0.2,
+        0.5509999999999999,
+        -0.3
+      ]
+    },
+    {
+      "id": "battery-temp-sensor",
+      "knowledge_id": "battery-temp-sensor",
+      "model_object": "battery-temp-sensor",
+      "title": "电池温度传感器组",
+      "english_name": "BATTERY TEMPERATURE SENSORS",
+      "system_id": "control",
+      "description": "采集代表性位置的温度信息，供电池管理和热管理功能使用。传感器数量和位置为示意。",
+      "related_ids": [
+        "bms",
+        "battery-coldplate",
+        "thermal-pump"
+      ],
+      "tags": [
+        "温度检测",
+        "热管理"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.55,
+        0.4332,
+        0.22
+      ],
+      "exploded_offset": [
+        0.08800000000000001,
+        0.54752,
+        0.45
+      ]
+    },
+    {
+      "id": "front-camera",
+      "knowledge_id": "front-camera",
+      "model_object": "front-camera",
+      "title": "前视摄像头",
+      "english_name": "FRONT-VIEW CAMERA",
+      "system_id": "control",
+      "description": "通过图像采集获取车辆前方环境信息。此处表示一种常见的感知部件安装区域。",
+      "related_ids": [
+        "gateway",
+        "front-radar"
+      ],
+      "tags": [
+        "环境感知",
+        "图像采集"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.85,
+        1.15,
+        0
+      ],
+      "exploded_offset": [
+        -0.08320000000000001,
+        0.522,
+        0.45
+      ]
+    },
+    {
+      "id": "front-radar",
+      "knowledge_id": "front-radar",
+      "model_object": "front-radar",
+      "title": "前向毫米波雷达",
+      "english_name": "FRONT RADAR",
+      "system_id": "control",
+      "description": "利用雷达信号感知前方目标的相关信息，与其他感知部件协同。",
+      "related_ids": [
+        "front-camera",
+        "gateway"
+      ],
+      "tags": [
+        "环境感知",
+        "雷达"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -2.39,
+        0.6308,
+        0
+      ],
+      "exploded_offset": [
+        -0.3824,
+        0.522,
+        0.45
+      ]
+    },
+    {
+      "id": "wheel-speed-front-right",
+      "knowledge_id": "wheel-speed-front-right",
+      "model_object": "wheel-speed-front-right",
+      "title": "前右轮速传感器",
+      "english_name": "WHEEL SPEED SENSOR",
+      "system_id": "control",
+      "description": "获取车轮转动相关信息，为制动与车辆动态控制提供输入。",
+      "related_ids": [
+        "brake-actuator",
+        "wheel-front-right"
+      ],
+      "tags": [
+        "速度检测",
+        "制动控制"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.42,
+        0.4332,
+        -0.9
+      ],
+      "exploded_offset": [
+        -0.3,
+        0.23199999999999998,
+        -0.9
+      ]
+    },
+    {
+      "id": "wheel-speed-front-left",
+      "knowledge_id": "wheel-speed-front-left",
+      "model_object": "wheel-speed-front-left",
+      "title": "前左轮速传感器",
+      "english_name": "WHEEL SPEED SENSOR",
+      "system_id": "control",
+      "description": "获取车轮转动相关信息，为制动与车辆动态控制提供输入。",
+      "related_ids": [
+        "brake-actuator",
+        "wheel-front-left"
+      ],
+      "tags": [
+        "速度检测",
+        "制动控制"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.42,
+        0.4332,
+        0.9
+      ],
+      "exploded_offset": [
+        -0.3,
+        0.23199999999999998,
+        0.9
+      ]
+    },
+    {
+      "id": "wheel-speed-rear-right",
+      "knowledge_id": "wheel-speed-rear-right",
+      "model_object": "wheel-speed-rear-right",
+      "title": "后右轮速传感器",
+      "english_name": "WHEEL SPEED SENSOR",
+      "system_id": "control",
+      "description": "获取车轮转动相关信息，为制动与车辆动态控制提供输入。",
+      "related_ids": [
+        "brake-actuator",
+        "wheel-rear-right"
+      ],
+      "tags": [
+        "速度检测",
+        "制动控制"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.4000000000000001,
+        0.4332,
+        -0.9
+      ],
+      "exploded_offset": [
+        0.3,
+        0.23199999999999998,
+        -0.9
+      ]
+    },
+    {
+      "id": "wheel-speed-rear-left",
+      "knowledge_id": "wheel-speed-rear-left",
+      "model_object": "wheel-speed-rear-left",
+      "title": "后左轮速传感器",
+      "english_name": "WHEEL SPEED SENSOR",
+      "system_id": "control",
+      "description": "获取车轮转动相关信息，为制动与车辆动态控制提供输入。",
+      "related_ids": [
+        "brake-actuator",
+        "wheel-rear-left"
+      ],
+      "tags": [
+        "速度检测",
+        "制动控制"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.4000000000000001,
+        0.4332,
+        0.9
+      ],
+      "exploded_offset": [
+        0.3,
+        0.23199999999999998,
+        0.9
+      ]
+    },
+    {
+      "id": "ultrasonic-sensors",
+      "knowledge_id": "ultrasonic-sensors",
+      "model_object": "ultrasonic-sensors",
+      "title": "前后泊车超声波传感器",
+      "english_name": "PARKING ULTRASONIC SENSORS",
+      "system_id": "control",
+      "description": "用于近距离环境感知。模型以一组传感器展示其在保险杠附近的分布。",
+      "related_ids": [
+        "body-controller",
+        "gateway"
+      ],
+      "tags": [
+        "近距感知",
+        "泊车"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0,
+        0,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.23199999999999998,
+        0
+      ]
+    },
+    {
+      "id": "can-harness",
+      "knowledge_id": "can-harness",
+      "model_object": "can-harness",
+      "title": "车载通信线束",
+      "english_name": "VEHICLE COMMUNICATION HARNESS",
+      "system_id": "control",
+      "description": "表示控制器和相关电子部件之间的信息连接。实际网络拓扑和布线路径需按车型设计。",
+      "related_ids": [
+        "vcu",
+        "gateway",
+        "bms"
+      ],
+      "tags": [
+        "车载网络",
+        "信号连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0,
+        0,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.43499999999999994,
+        -0.3
+      ]
+    },
+    {
+      "id": "radiator",
+      "knowledge_id": "radiator",
+      "model_object": "radiator",
+      "title": "前部冷却散热器",
+      "english_name": "COOLANT RADIATOR",
+      "system_id": "thermal",
+      "description": "通过与空气换热帮助冷却回路散热。模型中与风扇、泵和管路形成位置关联。",
+      "related_ids": [
+        "radiator-fans",
+        "thermal-pump",
+        "coolant-pipes"
+      ],
+      "tags": [
+        "换热",
+        "冷却回路"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -2.13,
+        0.6536,
+        0
+      ],
+      "exploded_offset": [
+        -0.4,
+        0.319,
+        0.5
+      ]
+    },
+    {
+      "id": "radiator-fans",
+      "knowledge_id": "radiator-fans",
+      "model_object": "radiator-fans",
+      "title": "电子冷却风扇组",
+      "english_name": "ELECTRIC COOLING FANS",
+      "system_id": "thermal",
+      "description": "调节经过换热器的空气流动，与散热器共同参与热管理。",
+      "related_ids": [
+        "radiator",
+        "condenser"
+      ],
+      "tags": [
+        "空气流动",
+        "散热"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -2.02,
+        0.6536,
+        0
+      ],
+      "exploded_offset": [
+        -0.4,
+        0.319,
+        0.5
+      ]
+    },
+    {
+      "id": "condenser",
+      "knowledge_id": "condenser",
+      "model_object": "condenser",
+      "title": "空调冷凝器",
+      "english_name": "A/C CONDENSER",
+      "system_id": "thermal",
+      "description": "制冷回路中的换热部件之一，在车辆前部与其他换热器形成布置关系。",
+      "related_ids": [
+        "ac-compressor",
+        "chiller"
+      ],
+      "tags": [
+        "制冷回路",
+        "换热"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -2.25,
+        0.6688000000000001,
+        0
+      ],
+      "exploded_offset": [
+        -0.4,
+        0.319,
+        0.5
+      ]
+    },
+    {
+      "id": "thermal-pump",
+      "knowledge_id": "thermal-pump",
+      "model_object": "thermal-pump",
+      "title": "电子冷却液泵",
+      "english_name": "ELECTRIC COOLANT PUMP",
+      "system_id": "thermal",
+      "description": "推动冷却液在相关回路中循环，将热量带到换热部件。",
+      "related_ids": [
+        "battery-coldplate",
+        "radiator",
+        "coolant-pipes"
+      ],
+      "tags": [
+        "循环",
+        "液冷"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.83,
+        0.5168,
+        -0.61
+      ],
+      "exploded_offset": [
+        -0.4,
+        0.319,
+        -0.5
+      ]
+    },
+    {
+      "id": "ac-compressor",
+      "knowledge_id": "ac-compressor",
+      "model_object": "ac-compressor",
+      "title": "电动空调压缩机",
+      "english_name": "ELECTRIC A/C COMPRESSOR",
+      "system_id": "thermal",
+      "description": "驱动制冷剂循环，为座舱和相关热管理功能提供制冷回路支持。",
+      "related_ids": [
+        "condenser",
+        "chiller",
+        "hv-junction"
+      ],
+      "tags": [
+        "电动压缩",
+        "制冷"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.78,
+        0.4788,
+        0.61
+      ],
+      "exploded_offset": [
+        -0.4,
+        0.319,
+        0.5
+      ]
+    },
+    {
+      "id": "chiller",
+      "knowledge_id": "chiller",
+      "model_object": "chiller",
+      "title": "电池冷却换热器 Chiller",
+      "english_name": "BATTERY CHILLER",
+      "system_id": "thermal",
+      "description": "连接冷却液与制冷回路的换热部件示意。用于说明电池冷却与整车热管理之间的联系。",
+      "related_ids": [
+        "battery-coldplate",
+        "ac-compressor",
+        "thermal-pump"
+      ],
+      "tags": [
+        "回路换热",
+        "电池冷却"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.05,
+        0.6916,
+        -0.62
+      ],
+      "exploded_offset": [
+        -0.4,
+        0.319,
+        -0.5
+      ]
+    },
+    {
+      "id": "battery-coldplate",
+      "knowledge_id": "battery-coldplate",
+      "model_object": "battery-coldplate",
+      "title": "电池液冷板",
+      "english_name": "BATTERY COOLING PLATE",
+      "system_id": "thermal",
+      "description": "与模组附近结构进行热交换，通过冷却液回路带走或传递热量。通道布局为教学示意。",
+      "related_ids": [
+        "battery-module-01",
+        "thermal-pump",
+        "chiller"
+      ],
+      "tags": [
+        "热传递",
+        "液冷通道"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0,
+        0.2584,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.0464,
+        0
+      ]
+    },
+    {
+      "id": "coolant-reservoir",
+      "knowledge_id": "coolant-reservoir",
+      "model_object": "coolant-reservoir",
+      "title": "冷却液膨胀壶",
+      "english_name": "COOLANT RESERVOIR",
+      "system_id": "thermal",
+      "description": "冷却回路中的储液和膨胀补偿部件。模型用于展示其在前舱的相对位置。",
+      "related_ids": [
+        "thermal-pump",
+        "coolant-pipes"
+      ],
+      "tags": [
+        "冷却液",
+        "回路部件"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.35,
+        0.76,
+        -0.67
+      ],
+      "exploded_offset": [
+        -0.4,
+        0.319,
+        -0.5
+      ]
+    },
+    {
+      "id": "coolant-heater",
+      "knowledge_id": "coolant-heater",
+      "model_object": "coolant-heater",
+      "title": "冷却液电加热器",
+      "english_name": "ELECTRIC COOLANT HEATER",
+      "system_id": "thermal",
+      "description": "为相关冷却液回路提供加热能力，参与低温条件下的温度管理。是否采用及其形式因架构而异。",
+      "related_ids": [
+        "battery-coldplate",
+        "thermal-pump"
+      ],
+      "tags": [
+        "加热",
+        "低温管理"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.8,
+        0.6156,
+        -0.67
+      ],
+      "exploded_offset": [
+        -0.4,
+        0.319,
+        -0.5
+      ]
+    },
+    {
+      "id": "coolant-pipes",
+      "knowledge_id": "coolant-pipes",
+      "model_object": "coolant-pipes",
+      "title": "冷却液管路",
+      "english_name": "COOLANT CIRCUIT PIPES",
+      "system_id": "thermal",
+      "description": "以蓝色管路示意关键部件间的冷却液连接。并非某一车型完整的流体拓扑。",
+      "related_ids": [
+        "radiator",
+        "thermal-pump",
+        "battery-coldplate"
+      ],
+      "tags": [
+        "流体回路",
+        "结构连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0,
+        0,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.145,
+        0
+      ]
+    },
+    {
+      "id": "front-subframe",
+      "knowledge_id": "front-subframe",
+      "model_object": "front-subframe",
+      "title": "前副车架",
+      "english_name": "FRONT SUBFRAME",
+      "system_id": "chassis",
+      "description": "为悬架、驱动等部件提供支承与安装连接。外形采用简化梁架示意。",
+      "related_ids": [
+        "front-motor",
+        "suspension-front-left",
+        "suspension-front-right"
+      ],
+      "tags": [
+        "支承结构",
+        "安装连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.3192,
+        0
+      ],
+      "exploded_offset": [
+        -0.18,
+        0.028999999999999998,
+        0.62
+      ]
+    },
+    {
+      "id": "suspension-front-right",
+      "knowledge_id": "suspension-front-right",
+      "model_object": "suspension-front-right",
+      "title": "前右弹簧减振器",
+      "english_name": "SPRING & DAMPER",
+      "system_id": "chassis",
+      "description": "弹簧与减振元件共同参与悬架的承载与振动控制。此处用组合结构示意。",
+      "related_ids": [
+        "wheel-front-right",
+        "control-arm-front-right"
+      ],
+      "tags": [
+        "悬架",
+        "振动控制"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.6308,
+        -0.76
+      ],
+      "exploded_offset": [
+        -0.28,
+        0.24939999999999998,
+        -0.43
+      ]
+    },
+    {
+      "id": "control-arm-front-right",
+      "knowledge_id": "control-arm-front-right",
+      "model_object": "control-arm-front-right",
+      "title": "前右悬架控制臂",
+      "english_name": "SUSPENSION CONTROL ARM",
+      "system_id": "chassis",
+      "description": "连接轮端与车架，约束车轮相对车身的运动。实际悬架形式和几何关系会因车型不同而变化。",
+      "related_ids": [
+        "front-subframe",
+        "wheel-front-right"
+      ],
+      "tags": [
+        "运动约束",
+        "底盘连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.2888,
+        -0.62
+      ],
+      "exploded_offset": [
+        -0.18,
+        0.028999999999999998,
+        -0.62
+      ]
+    },
+    {
+      "id": "suspension-front-left",
+      "knowledge_id": "suspension-front-left",
+      "model_object": "suspension-front-left",
+      "title": "前左弹簧减振器",
+      "english_name": "SPRING & DAMPER",
+      "system_id": "chassis",
+      "description": "弹簧与减振元件共同参与悬架的承载与振动控制。此处用组合结构示意。",
+      "related_ids": [
+        "wheel-front-left",
+        "control-arm-front-left"
+      ],
+      "tags": [
+        "悬架",
+        "振动控制"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.6308,
+        0.76
+      ],
+      "exploded_offset": [
+        -0.28,
+        0.24939999999999998,
+        0.43
+      ]
+    },
+    {
+      "id": "control-arm-front-left",
+      "knowledge_id": "control-arm-front-left",
+      "model_object": "control-arm-front-left",
+      "title": "前左悬架控制臂",
+      "english_name": "SUSPENSION CONTROL ARM",
+      "system_id": "chassis",
+      "description": "连接轮端与车架，约束车轮相对车身的运动。实际悬架形式和几何关系会因车型不同而变化。",
+      "related_ids": [
+        "front-subframe",
+        "wheel-front-left"
+      ],
+      "tags": [
+        "运动约束",
+        "底盘连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5,
+        0.2888,
+        0.62
+      ],
+      "exploded_offset": [
+        -0.18,
+        0.028999999999999998,
+        0.62
+      ]
+    },
+    {
+      "id": "rear-subframe",
+      "knowledge_id": "rear-subframe",
+      "model_object": "rear-subframe",
+      "title": "后副车架",
+      "english_name": "REAR SUBFRAME",
+      "system_id": "chassis",
+      "description": "为悬架、驱动等部件提供支承与安装连接。外形采用简化梁架示意。",
+      "related_ids": [
+        "rear-motor",
+        "suspension-rear-left",
+        "suspension-rear-right"
+      ],
+      "tags": [
+        "支承结构",
+        "安装连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.3192,
+        0
+      ],
+      "exploded_offset": [
+        0.18,
+        0.028999999999999998,
+        0.62
+      ]
+    },
+    {
+      "id": "suspension-rear-right",
+      "knowledge_id": "suspension-rear-right",
+      "model_object": "suspension-rear-right",
+      "title": "后右弹簧减振器",
+      "english_name": "SPRING & DAMPER",
+      "system_id": "chassis",
+      "description": "弹簧与减振元件共同参与悬架的承载与振动控制。此处用组合结构示意。",
+      "related_ids": [
+        "wheel-rear-right",
+        "control-arm-rear-right"
+      ],
+      "tags": [
+        "悬架",
+        "振动控制"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.6308,
+        -0.76
+      ],
+      "exploded_offset": [
+        0.28,
+        0.24939999999999998,
+        -0.43
+      ]
+    },
+    {
+      "id": "control-arm-rear-right",
+      "knowledge_id": "control-arm-rear-right",
+      "model_object": "control-arm-rear-right",
+      "title": "后右悬架控制臂",
+      "english_name": "SUSPENSION CONTROL ARM",
+      "system_id": "chassis",
+      "description": "连接轮端与车架，约束车轮相对车身的运动。实际悬架形式和几何关系会因车型不同而变化。",
+      "related_ids": [
+        "rear-subframe",
+        "wheel-rear-right"
+      ],
+      "tags": [
+        "运动约束",
+        "底盘连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.2888,
+        -0.62
+      ],
+      "exploded_offset": [
+        0.18,
+        0.028999999999999998,
+        -0.62
+      ]
+    },
+    {
+      "id": "suspension-rear-left",
+      "knowledge_id": "suspension-rear-left",
+      "model_object": "suspension-rear-left",
+      "title": "后左弹簧减振器",
+      "english_name": "SPRING & DAMPER",
+      "system_id": "chassis",
+      "description": "弹簧与减振元件共同参与悬架的承载与振动控制。此处用组合结构示意。",
+      "related_ids": [
+        "wheel-rear-left",
+        "control-arm-rear-left"
+      ],
+      "tags": [
+        "悬架",
+        "振动控制"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.6308,
+        0.76
+      ],
+      "exploded_offset": [
+        0.28,
+        0.24939999999999998,
+        0.43
+      ]
+    },
+    {
+      "id": "control-arm-rear-left",
+      "knowledge_id": "control-arm-rear-left",
+      "model_object": "control-arm-rear-left",
+      "title": "后左悬架控制臂",
+      "english_name": "SUSPENSION CONTROL ARM",
+      "system_id": "chassis",
+      "description": "连接轮端与车架，约束车轮相对车身的运动。实际悬架形式和几何关系会因车型不同而变化。",
+      "related_ids": [
+        "rear-subframe",
+        "wheel-rear-left"
+      ],
+      "tags": [
+        "运动约束",
+        "底盘连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.32,
+        0.2888,
+        0.62
+      ],
+      "exploded_offset": [
+        0.18,
+        0.028999999999999998,
+        0.62
+      ]
+    },
+    {
+      "id": "steering-rack",
+      "knowledge_id": "steering-rack",
+      "model_object": "steering-rack",
+      "title": "电动助力转向机 EPS",
+      "english_name": "ELECTRIC POWER STEERING RACK",
+      "system_id": "chassis",
+      "description": "将转向输入传递至轮端，并提供电动助力。图中简化展示齿条壳体和横拉杆。",
+      "related_ids": [
+        "steering-column",
+        "steering-wheel"
+      ],
+      "tags": [
+        "转向",
+        "电动助力"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.32,
+        0.4332,
+        0
+      ],
+      "exploded_offset": [
+        -0.18,
+        0.028999999999999998,
+        0.62
+      ]
+    },
+    {
+      "id": "brake-actuator",
+      "knowledge_id": "brake-actuator",
+      "model_object": "brake-actuator",
+      "title": "集成制动控制单元",
+      "english_name": "INTEGRATED BRAKE ACTUATOR",
+      "system_id": "chassis",
+      "description": "根据制动需求协调并执行相关制动功能。模型用于区分驾驶输入、控制单元与车轮制动部件。",
+      "related_ids": [
+        "brake-pedal",
+        "vcu",
+        "brake-disc-front-left"
+      ],
+      "tags": [
+        "制动控制",
+        "执行机构"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.02,
+        0.7448,
+        0.67
+      ],
+      "exploded_offset": [
+        -0.18,
+        0.028999999999999998,
+        0.62
+      ]
+    },
+    {
+      "id": "center-display",
+      "knowledge_id": "center-display",
+      "model_object": "center-display",
+      "title": "中央信息显示屏",
+      "english_name": "CENTER INFORMATION DISPLAY",
+      "system_id": "cabin",
+      "description": "显示车辆和座舱相关信息的人机交互部件，形状和尺寸为示意。",
+      "related_ids": [
+        "gateway",
+        "body-controller"
+      ],
+      "tags": [
+        "信息显示",
+        "座舱电子"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.2,
+        0.9,
+        0.4
+      ],
+      "exploded_offset": [
+        -0.066,
+        0.7424,
+        -0.022500000000000003
+      ]
+    },
+    {
+      "id": "lv-battery",
+      "knowledge_id": "lv-battery",
+      "model_object": "lv-battery",
+      "title": "12V 低压蓄电池",
+      "english_name": "LOW-VOLTAGE BATTERY",
+      "system_id": "electrical",
+      "description": "为低压电子设备及相关功能提供电源。示意架构使用 12V 低压系统，其他车型可采用不同低压方案。",
+      "related_ids": [
+        "dc-dc",
+        "lv-fusebox",
+        "body-controller"
+      ],
+      "tags": [
+        "低压电源",
+        "电气系统"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.52,
+        0.7828,
+        -0.55
+      ],
+      "exploded_offset": [
+        -0.15200000000000002,
+        0.638,
+        -0.5
+      ]
+    },
+    {
+      "id": "lv-fusebox",
+      "knowledge_id": "lv-fusebox",
+      "model_object": "lv-fusebox",
+      "title": "低压配电与熔断器盒",
+      "english_name": "LOW-VOLTAGE FUSE BOX",
+      "system_id": "electrical",
+      "description": "低压回路的配电与保护部件，为车身、照明等电子设备提供连接。",
+      "related_ids": [
+        "lv-battery",
+        "body-controller",
+        "front-lights"
+      ],
+      "tags": [
+        "低压配电",
+        "回路保护"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.13,
+        0.76,
+        0.48
+      ],
+      "exploded_offset": [
+        -0.11299999999999999,
+        0.638,
+        0.5
+      ]
+    },
+    {
+      "id": "body-controller",
+      "knowledge_id": "body-controller",
+      "model_object": "body-controller",
+      "title": "车身控制器 BCM",
+      "english_name": "BODY CONTROL MODULE",
+      "system_id": "electrical",
+      "description": "协调部分车身电子功能，例如灯光、门锁等。实际功能分配随车辆架构不同。",
+      "related_ids": [
+        "gateway",
+        "front-lights",
+        "rear-lights",
+        "lv-fusebox"
+      ],
+      "tags": [
+        "车身电子",
+        "功能控制"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.56,
+        0.8132,
+        -0.57
+      ],
+      "exploded_offset": [
+        -0.05600000000000001,
+        0.638,
+        -0.5
+      ]
+    },
+    {
+      "id": "lv-harness",
+      "knowledge_id": "lv-harness",
+      "model_object": "lv-harness",
+      "title": "低压供电线束",
+      "english_name": "LOW-VOLTAGE POWER HARNESS",
+      "system_id": "electrical",
+      "description": "以简化路径表示低压设备之间的供电连接。与橙色高压线束及蓝色冷却管路区分。",
+      "related_ids": [
+        "lv-battery",
+        "lv-fusebox",
+        "body-controller"
+      ],
+      "tags": [
+        "低压连接",
+        "线束布置"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0,
+        0,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.40599999999999997,
+        0.36
+      ]
+    },
+    {
+      "id": "body-floor",
+      "knowledge_id": "body-floor",
+      "model_object": "body-floor",
+      "title": "车身底部承载与地板",
+      "english_name": "FLOOR & LONGITUDINAL RAILS",
+      "system_id": "chassis",
+      "description": "车身承载结构的简化地板与纵梁，为座舱及底部部件提供连接参考。",
+      "related_ids": [
+        "battery-tray",
+        "front-subframe",
+        "rear-subframe"
+      ],
+      "tags": [
+        "承载",
+        "结构连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.24780243635177612,
+        0.6331048756837845,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.42,
+        0
+      ]
+    },
+    {
+      "id": "windshield",
+      "knowledge_id": "windshield",
+      "model_object": "windshield",
+      "title": "前风挡玻璃",
+      "english_name": "WINDSHIELD",
+      "system_id": "body",
+      "description": "车辆前部玻璃和 A 柱边框示意。前视摄像头位于其附近。",
+      "related_ids": [
+        "front-camera",
+        "dashboard"
+      ],
+      "tags": [
+        "玻璃",
+        "前方视野"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        -0.892169214785099,
+        1.112765222787857,
+        -0.00011518597602844238
+      ],
+      "exploded_offset": [
+        -0.6,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "windshield-wipers",
+      "knowledge_id": "windshield-wipers",
+      "model_object": "windshield-wipers",
+      "title": "前风挡雨刮总成",
+      "english_name": "WINDSHIELD WIPERS",
+      "system_id": "body",
+      "description": "覆盖件、玻璃、车门和车灯构成整车外形，并为内部结构提供保护。",
+      "related_ids": [
+        "windshield",
+        "body-controller"
+      ],
+      "tags": [
+        "写实几何",
+        "结构探索"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        -1.2735691666603088,
+        1.0544821619987488,
+        0.1509152352809906
+      ],
+      "exploded_offset": [
+        -0.55,
+        0.8,
+        0
+      ]
+    },
+    {
+      "id": "interior-headliner",
+      "knowledge_id": "interior-headliner",
+      "model_object": "interior-headliner",
+      "title": "车内顶棚与立柱饰板",
+      "english_name": "HEADLINER & PILLAR TRIM",
+      "system_id": "cabin",
+      "description": "座椅、仪表与操作界面，让人与车辆建立联系。",
+      "related_ids": [
+        "roof",
+        "body-frame"
+      ],
+      "tags": [
+        "写实几何",
+        "结构探索"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.3653208017349243,
+        0.8010742664337158,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        1.15,
+        0
+      ]
+    },
+    {
+      "id": "dashboard",
+      "knowledge_id": "dashboard",
+      "model_object": "dashboard",
+      "title": "仪表台与前围区域",
+      "english_name": "DASHBOARD",
+      "system_id": "cabin",
+      "description": "承载仪表与操作界面的座舱结构，同时为观察踏板、控制器和前舱提供位置参考。",
+      "related_ids": [
+        "instrument-display",
+        "center-display",
+        "accelerator-pedal"
+      ],
+      "tags": [
+        "座舱结构",
+        "操作界面"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.3582135140895844,
+        0.6628881543874741,
+        0
+      ],
+      "exploded_offset": [
+        -0.35,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": "center-console",
+      "knowledge_id": "center-console",
+      "model_object": "center-console",
+      "title": "座舱中部饰板与通道",
+      "english_name": "CENTER CONSOLE",
+      "system_id": "cabin",
+      "description": "源模型的座舱中部与侧围内饰组合，用于观察内饰、地板与车体骨架之间的位置关系。",
+      "related_ids": [
+        "front-seat-left",
+        "center-display"
+      ],
+      "tags": [
+        "座舱布置"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.24626773595809937,
+        0.6791594475507736,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": "accelerator-pedal",
+      "knowledge_id": "accelerator-pedal",
+      "model_object": "accelerator-pedal",
+      "title": "加速踏板与位置传感器",
+      "english_name": "ACCELERATOR PEDAL",
+      "system_id": "control",
+      "description": "把驾驶者的踏板输入转换为控制系统可读取的需求信号。",
+      "related_ids": [
+        "vcu",
+        "front-inverter"
+      ],
+      "tags": [
+        "驾驶输入",
+        "位置检测"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5516307353973389,
+        0.45401428639888763,
+        -0.07489284873008728
+      ],
+      "exploded_offset": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "brake-pedal",
+      "knowledge_id": "brake-pedal",
+      "model_object": "brake-pedal",
+      "title": "制动踏板与行程传感器",
+      "english_name": "BRAKE PEDAL",
+      "system_id": "control",
+      "description": "采集驾驶者的制动需求，与制动控制和车辆控制功能关联。",
+      "related_ids": [
+        "brake-actuator",
+        "vcu"
+      ],
+      "tags": [
+        "驾驶输入",
+        "制动需求"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5597422122955322,
+        0.4851230978965759,
+        0.07622051239013672
+      ],
+      "exploded_offset": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "rear-seat",
+      "knowledge_id": "rear-seat",
+      "model_object": "rear-seat",
+      "title": "后排座椅",
+      "english_name": "REAR BENCH SEAT",
+      "system_id": "cabin",
+      "description": "后排座椅与头枕的组合示意，用于建立座舱与后部结构之间的空间关系。",
+      "related_ids": [
+        "body-floor",
+        "roof"
+      ],
+      "tags": [
+        "座舱",
+        "乘员空间"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        0.8441135138273239,
+        0.7513508200645447,
+        2.384185791015625e-7
+      ],
+      "exploded_offset": [
+        0.3,
+        0.55,
+        0
+      ]
+    },
+    {
+      "id": "front-seat-left",
+      "knowledge_id": "front-seat-left",
+      "model_object": "front-seat-left",
+      "title": "左侧座椅结构",
+      "english_name": "FRONT SEAT",
+      "system_id": "cabin",
+      "description": "前排座椅与头枕的组合示意。座椅下方的导轨连接车身地板。",
+      "related_ids": [
+        "body-floor",
+        "dashboard"
+      ],
+      "tags": [
+        "座舱",
+        "人体工学"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.2563386559486389,
+        0.7527666240930557,
+        0.4323086589574814
+      ],
+      "exploded_offset": [
+        0,
+        0.55,
+        0.3
+      ]
+    },
+    {
+      "id": "front-seat-right",
+      "knowledge_id": "front-seat-right",
+      "model_object": "front-seat-right",
+      "title": "右侧座椅结构",
+      "english_name": "FRONT SEAT",
+      "system_id": "cabin",
+      "description": "前排座椅与头枕的组合示意。座椅下方的导轨连接车身地板。",
+      "related_ids": [
+        "body-floor",
+        "dashboard"
+      ],
+      "tags": [
+        "座舱",
+        "人体工学"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.2563554346561432,
+        0.7527987509965897,
+        -0.4323084056377411
+      ],
+      "exploded_offset": [
+        0,
+        0.55,
+        -0.3
+      ]
+    },
+    {
+      "id": "driver-seat-center",
+      "knowledge_id": "driver-seat-center",
+      "model_object": "driver-seat-center",
+      "title": "驾驶座椅中部结构",
+      "english_name": "DRIVER SEAT STRUCTURE",
+      "system_id": "cabin",
+      "description": "座椅、仪表与操作界面，让人与车辆建立联系。",
+      "related_ids": [
+        "front-seat-left",
+        "front-seat-right"
+      ],
+      "tags": [
+        "写实几何",
+        "结构探索"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.39070796966552734,
+        0.7366560697555542,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "steering-column",
+      "knowledge_id": "steering-column",
+      "model_object": "steering-column",
+      "title": "转向管柱",
+      "english_name": "STEERING COLUMN",
+      "system_id": "chassis",
+      "description": "连接方向盘与转向机构，并承载相关操作及传感部件。",
+      "related_ids": [
+        "steering-wheel",
+        "steering-rack",
+        "steering-angle-sensor"
+      ],
+      "tags": [
+        "转向传递",
+        "机械连接"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.40448397397995,
+        0.692622721195221,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "steering-wheel",
+      "knowledge_id": "steering-wheel",
+      "model_object": "steering-wheel",
+      "title": "方向盘",
+      "english_name": "STEERING WHEEL",
+      "system_id": "cabin",
+      "description": "驾驶者的转向操作界面，通过转向管柱等结构与转向系统关联。",
+      "related_ids": [
+        "steering-column",
+        "steering-angle-sensor"
+      ],
+      "tags": [
+        "驾驶输入",
+        "人机交互"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.026526540517807,
+        0.8140785694122314,
+        0.0006967633962631226
+      ],
+      "exploded_offset": [
+        -0.1,
+        0.7,
+        0.15
+      ]
+    },
+    {
+      "id": "instrument-display",
+      "knowledge_id": "instrument-display",
+      "model_object": "instrument-display",
+      "title": "驾驶仪表显示屏",
+      "english_name": "DRIVER INSTRUMENT CLUSTER",
+      "system_id": "cabin",
+      "description": "向驾驶者呈现车辆状态信息的显示部件。",
+      "related_ids": [
+        "vcu",
+        "gateway"
+      ],
+      "tags": [
+        "状态显示",
+        "人机交互"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.3872151374816895,
+        0.9133197069168091,
+        -0.005831286311149597
+      ],
+      "exploded_offset": [
+        0,
+        0.5,
+        0
+      ]
+    },
+    {
+      "id": "steering-switches",
+      "knowledge_id": "steering-switches",
+      "model_object": "steering-switches",
+      "title": "转向柱组合开关",
+      "english_name": "STEERING COLUMN SWITCHES",
+      "system_id": "control",
+      "description": "控制器接收踏板与传感器信息，协调驱动、充电与整车状态。",
+      "related_ids": [
+        "steering-wheel",
+        "body-controller"
+      ],
+      "tags": [
+        "写实几何",
+        "结构探索"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.1218058466911316,
+        0.7703331708908081,
+        0.000981152057647705
+      ],
+      "exploded_offset": [
+        -0.2,
+        0.4,
+        0.25
+      ]
+    },
+    {
+      "id": "roof",
+      "knowledge_id": "roof",
+      "model_object": "roof",
+      "title": "车顶与全景玻璃",
+      "english_name": "ROOF & PANORAMIC GLASS",
+      "system_id": "body",
+      "description": "车顶和玻璃区域的组合示意。可通过隐藏或透视外壳观察座舱。",
+      "related_ids": [
+        "windshield",
+        "rear-window",
+        "rear-seat"
+      ],
+      "tags": [
+        "上车身",
+        "玻璃"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        0.08160604536533356,
+        1.302432358264923,
+        -5.960464477539063e-8
+      ],
+      "exploded_offset": [
+        0,
+        1.55,
+        0
+      ]
+    },
+    {
+      "id": "tailgate",
+      "knowledge_id": "tailgate",
+      "model_object": "tailgate",
+      "title": "后舱车身覆盖总成",
+      "english_name": "TAILGATE",
+      "system_id": "body",
+      "description": "车辆后部覆盖件与尾门下部的简化结构。展开后可观察后部电驱及充电部件。",
+      "related_ids": [
+        "rear-motor",
+        "rear-window"
+      ],
+      "tags": [
+        "覆盖件",
+        "后舱"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        1.1846934109926224,
+        0.8347353041172028,
+        5.960464477539063e-8
+      ],
+      "exploded_offset": [
+        0.8,
+        0.6,
+        0
+      ]
+    },
+    {
+      "id": "rear-window",
+      "knowledge_id": "rear-window",
+      "model_object": "rear-window",
+      "title": "后风挡玻璃与后柱",
+      "english_name": "REAR WINDOW",
+      "system_id": "body",
+      "description": "后部玻璃及周围边框，构成车尾上部的视野与外形。",
+      "related_ids": [
+        "roof",
+        "tailgate"
+      ],
+      "tags": [
+        "玻璃",
+        "后车身"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        1.0302052199840546,
+        1.220363974571228,
+        -5.960464477539063e-8
+      ],
+      "exploded_offset": [
+        0.5,
+        1.1,
+        0
+      ]
+    },
+    {
+      "id": "rear-lights",
+      "knowledge_id": "rear-lights",
+      "model_object": "rear-lights",
+      "title": "后尾灯与贯穿灯带",
+      "english_name": "REAR LIGHTING",
+      "system_id": "body",
+      "description": "后部灯具组合的简化外形，展示其在整车中的位置。",
+      "related_ids": [
+        "body-controller",
+        "lv-fusebox"
+      ],
+      "tags": [
+        "照明",
+        "车身电气"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        1.4543076157569885,
+        1.1383784413337708,
+        0
+      ],
+      "exploded_offset": [
+        0.9,
+        0.4,
+        0
+      ]
+    },
+    {
+      "id": "body-frame",
+      "knowledge_id": "body-frame",
+      "model_object": "body-frame",
+      "title": "车身骨架与门框",
+      "english_name": "BODY FRAME & PILLARS",
+      "system_id": "body",
+      "description": "保留车顶边梁、立柱和门框的写实曲面结构。分层爆炸时骨架留在装配位置，用来理解各部件的空间关系。",
+      "related_ids": [
+        "hood",
+        "front-door-left",
+        "front-door-right",
+        "body-floor"
+      ],
+      "tags": [
+        "写实几何",
+        "结构探索"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -0.46457915008068085,
+        0.7957865297794342,
+        0
+      ],
+      "exploded_offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "body-side-left",
+      "knowledge_id": "body-side-left",
+      "model_object": "body-side-left",
+      "title": "左侧下部覆盖件",
+      "english_name": "SIDE BODY & FENDERS",
+      "system_id": "body",
+      "description": "形成车身侧面轮廓，包含轮拱和侧围的简化结构。可隐藏外壳查看内部部件。",
+      "related_ids": [
+        "body-floor",
+        "front-door-left",
+        "tailgate"
+      ],
+      "tags": [
+        "车身覆盖件",
+        "轮拱"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        0.00015926361083984375,
+        0.4847927987575531,
+        1.0680965781211853
+      ],
+      "exploded_offset": [
+        0,
+        0.05,
+        0.55
+      ]
+    },
+    {
+      "id": "front-bumper",
+      "knowledge_id": "front-bumper",
+      "model_object": "front-bumper",
+      "title": "前部下护板与导流件",
+      "english_name": "FRONT BUMPER",
+      "system_id": "body",
+      "description": "前部外饰与防护相关组件的外形示意，雷达和泊车传感器布置在附近。",
+      "related_ids": [
+        "front-radar",
+        "ultrasonic-sensors",
+        "radiator"
+      ],
+      "tags": [
+        "外饰",
+        "前部防护"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        -2.154241621494293,
+        0.3854954391717911,
+        0
+      ],
+      "exploded_offset": [
+        -0.9,
+        0.05,
+        0
+      ]
+    },
+    {
+      "id": "body-side-right",
+      "knowledge_id": "body-side-right",
+      "model_object": "body-side-right",
+      "title": "右侧下部覆盖件",
+      "english_name": "SIDE BODY & FENDERS",
+      "system_id": "body",
+      "description": "形成车身侧面轮廓，包含轮拱和侧围的简化结构。可隐藏外壳查看内部部件。",
+      "related_ids": [
+        "body-floor",
+        "front-door-left",
+        "tailgate"
+      ],
+      "tags": [
+        "车身覆盖件",
+        "轮拱"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        0.00015917420387268066,
+        0.4848458617925644,
+        -1.0680964589118958
+      ],
+      "exploded_offset": [
+        0,
+        0.05,
+        -0.55
+      ]
+    },
+    {
+      "id": "rear-bumper",
+      "knowledge_id": "rear-bumper",
+      "model_object": "rear-bumper",
+      "title": "后部下护板与饰件",
+      "english_name": "REAR BUMPER",
+      "system_id": "body",
+      "description": "车尾下部外覆盖总成，示意其与后车身及底盘的位置关系。",
+      "related_ids": [
+        "tailgate",
+        "ultrasonic-sensors"
+      ],
+      "tags": [
+        "外饰",
+        "后部防护"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        1.8291564583778381,
+        0.4870884269475937,
+        0
+      ],
+      "exploded_offset": [
+        0.9,
+        0.05,
+        0
+      ]
+    },
+    {
+      "id": "hood",
+      "knowledge_id": "hood",
+      "model_object": "hood",
+      "title": "前舱覆盖总成",
+      "english_name": "FRONT HOOD",
+      "system_id": "body",
+      "description": "前舱的外覆盖件。展开后可以观察前部电驱、散热与电气部件。",
+      "related_ids": [
+        "front-motor",
+        "radiator",
+        "lv-battery"
+      ],
+      "tags": [
+        "覆盖件",
+        "前舱"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        -1.7926471829414368,
+        0.6729850918054581,
+        -5.960464477539063e-8
+      ],
+      "exploded_offset": [
+        -0.8,
+        0.8,
+        0
+      ]
+    },
+    {
+      "id": "front-lights",
+      "knowledge_id": "front-lights",
+      "model_object": "front-lights",
+      "title": "前大灯与贯穿灯带",
+      "english_name": "FRONT LIGHTING",
+      "system_id": "body",
+      "description": "整车照明部件的简化组合。与低压电气和车身控制功能关联。",
+      "related_ids": [
+        "body-controller",
+        "lv-fusebox"
+      ],
+      "tags": [
+        "照明",
+        "外饰"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        -2.1814095973968506,
+        0.8263345658779144,
+        5.960464477539063e-8
+      ],
+      "exploded_offset": [
+        -0.9,
+        0.4,
+        0
+      ]
+    },
+    {
+      "id": "front-door-right",
+      "knowledge_id": "front-door-right",
+      "model_object": "front-door-right",
+      "title": "右侧车门总成",
+      "english_name": "DOOR ASSEMBLY",
+      "system_id": "body",
+      "description": "车门覆盖件、玻璃和边框的组合示意。展开后可以观察其与座舱的位置关系。",
+      "related_ids": [
+        "body-floor",
+        "front-seat-left"
+      ],
+      "tags": [
+        "覆盖件",
+        "座舱入口"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        -0.15941011905670166,
+        0.8049968481063843,
+        -0.9222565591335297
+      ],
+      "exploded_offset": [
+        0,
+        0.18,
+        -1.35
+      ]
+    },
+    {
+      "id": "mirror-right",
+      "knowledge_id": "mirror-right",
+      "model_object": "mirror-right",
+      "title": "右外后视镜",
+      "english_name": "EXTERIOR MIRROR",
+      "system_id": "body",
+      "description": "提供车辆侧后方观察的外部部件。此处展示壳体与镜面的位置关系。",
+      "related_ids": [
+        "front-door-right"
+      ],
+      "tags": [
+        "外饰",
+        "观察"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        -0.42783111333847046,
+        1.1137986779212952,
+        -1.047277718782425
+      ],
+      "exploded_offset": [
+        0,
+        0.3,
+        -1.5
+      ]
+    },
+    {
+      "id": "front-door-left",
+      "knowledge_id": "front-door-left",
+      "model_object": "front-door-left",
+      "title": "左侧车门总成",
+      "english_name": "DOOR ASSEMBLY",
+      "system_id": "body",
+      "description": "车门覆盖件、玻璃和边框的组合示意。展开后可以观察其与座舱的位置关系。",
+      "related_ids": [
+        "body-floor",
+        "front-seat-left"
+      ],
+      "tags": [
+        "覆盖件",
+        "座舱入口"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        -0.1594160497188568,
+        0.8051327615976334,
+        0.9222565591335297
+      ],
+      "exploded_offset": [
+        0,
+        0.18,
+        1.35
+      ]
+    },
+    {
+      "id": "mirror-left",
+      "knowledge_id": "mirror-left",
+      "model_object": "mirror-left",
+      "title": "左外后视镜",
+      "english_name": "EXTERIOR MIRROR",
+      "system_id": "body",
+      "description": "提供车辆侧后方观察的外部部件。此处展示壳体与镜面的位置关系。",
+      "related_ids": [
+        "front-door-left"
+      ],
+      "tags": [
+        "外饰",
+        "观察"
+      ],
+      "exterior": true,
+      "assembled_position": [
+        -0.42783667147159576,
+        1.11379873752594,
+        1.0472775399684906
+      ],
+      "exploded_offset": [
+        0,
+        0.3,
+        1.5
+      ]
+    },
+    {
+      "id": "wheel-front-left",
+      "knowledge_id": "wheel-front-left",
+      "model_object": "wheel-front-left",
+      "title": "前左车轮与轮胎",
+      "english_name": "WHEEL & TIRE",
+      "system_id": "chassis",
+      "description": "车轮总成包括轮辋与轮胎，承担车辆与路面之间的接触、承载和力的传递。",
+      "related_ids": [
+        "brake-disc-front-left",
+        "suspension-front-left"
+      ],
+      "tags": [
+        "轮辋",
+        "轮胎",
+        "路面接触"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.4856805801391602,
+        0.5537590086460114,
+        0.9754931330680847
+      ],
+      "exploded_offset": [
+        -0.16,
+        0,
+        0.75
+      ]
+    },
+    {
+      "id": "brake-caliper-front-left",
+      "knowledge_id": "brake-caliper-front-left",
+      "model_object": "brake-caliper-front-left",
+      "title": "前左制动钳",
+      "english_name": "BRAKE CALIPER",
+      "system_id": "chassis",
+      "description": "通过摩擦片夹持制动盘，参与车轮摩擦制动。外部形状为简化示意。",
+      "related_ids": [
+        "brake-disc-front-left",
+        "brake-actuator"
+      ],
+      "tags": [
+        "制动执行"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.3517457842826843,
+        0.6621056795120239,
+        0.9937932193279266
+      ],
+      "exploded_offset": [
+        -0.25,
+        0.14,
+        0.55
+      ]
+    },
+    {
+      "id": "brake-disc-front-left",
+      "knowledge_id": "brake-disc-front-left",
+      "model_object": "brake-disc-front-left",
+      "title": "前左制动盘",
+      "english_name": "BRAKE DISC",
+      "system_id": "chassis",
+      "description": "摩擦制动部件，与制动钳及摩擦片共同产生制动力矩。",
+      "related_ids": [
+        "brake-caliper-front-left",
+        "brake-actuator"
+      ],
+      "tags": [
+        "摩擦制动",
+        "机械结构"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.4611724019050598,
+        0.5537775307893753,
+        0.9331079721450806
+      ],
+      "exploded_offset": [
+        -0.16,
+        0.03,
+        0.5
+      ]
+    },
+    {
+      "id": "wheel-front-right",
+      "knowledge_id": "wheel-front-right",
+      "model_object": "wheel-front-right",
+      "title": "前右车轮与轮胎",
+      "english_name": "WHEEL & TIRE",
+      "system_id": "chassis",
+      "description": "车轮总成包括轮辋与轮胎，承担车辆与路面之间的接触、承载和力的传递。",
+      "related_ids": [
+        "brake-disc-front-right",
+        "suspension-front-right"
+      ],
+      "tags": [
+        "轮辋",
+        "轮胎",
+        "路面接触"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.4839684963226318,
+        0.553758941590786,
+        -0.9766750037670135
+      ],
+      "exploded_offset": [
+        -0.16,
+        0,
+        -0.75
+      ]
+    },
+    {
+      "id": "brake-caliper-front-right",
+      "knowledge_id": "brake-caliper-front-right",
+      "model_object": "brake-caliper-front-right",
+      "title": "前右制动钳",
+      "english_name": "BRAKE CALIPER",
+      "system_id": "chassis",
+      "description": "通过摩擦片夹持制动盘，参与车轮摩擦制动。外部形状为简化示意。",
+      "related_ids": [
+        "brake-disc-front-right",
+        "brake-actuator"
+      ],
+      "tags": [
+        "制动执行"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.431024968624115,
+        0.6843602359294891,
+        -0.8916016221046448
+      ],
+      "exploded_offset": [
+        -0.25,
+        0.14,
+        -0.55
+      ]
+    },
+    {
+      "id": "brake-disc-front-right",
+      "knowledge_id": "brake-disc-front-right",
+      "model_object": "brake-disc-front-right",
+      "title": "前右制动盘",
+      "english_name": "BRAKE DISC",
+      "system_id": "chassis",
+      "description": "摩擦制动部件，与制动钳及摩擦片共同产生制动力矩。",
+      "related_ids": [
+        "brake-caliper-front-right",
+        "brake-actuator"
+      ],
+      "tags": [
+        "摩擦制动",
+        "机械结构"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        -1.5079325437545776,
+        0.5527531057596207,
+        -0.937179684638977
+      ],
+      "exploded_offset": [
+        -0.16,
+        0.03,
+        -0.5
+      ]
+    },
+    {
+      "id": "brake-disc-rear-left",
+      "knowledge_id": "brake-disc-rear-left",
+      "model_object": "brake-disc-rear-left",
+      "title": "后左制动盘",
+      "english_name": "BRAKE DISC",
+      "system_id": "chassis",
+      "description": "摩擦制动部件，与制动钳及摩擦片共同产生制动力矩。",
+      "related_ids": [
+        "brake-caliper-rear-left",
+        "brake-actuator"
+      ],
+      "tags": [
+        "摩擦制动",
+        "机械结构"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.3140814900398254,
+        0.5538116246461868,
+        1.028990089893341
+      ],
+      "exploded_offset": [
+        0.16,
+        0.03,
+        0.5
+      ]
+    },
+    {
+      "id": "brake-caliper-rear-left",
+      "knowledge_id": "brake-caliper-rear-left",
+      "model_object": "brake-caliper-rear-left",
+      "title": "后左制动钳",
+      "english_name": "BRAKE CALIPER",
+      "system_id": "chassis",
+      "description": "通过摩擦片夹持制动盘，参与车轮摩擦制动。外部形状为简化示意。",
+      "related_ids": [
+        "brake-disc-rear-left",
+        "brake-actuator"
+      ],
+      "tags": [
+        "制动执行"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.292260766029358,
+        0.39627811312675476,
+        0.9389387965202332
+      ],
+      "exploded_offset": [
+        0.25,
+        0.14,
+        0.55
+      ]
+    },
+    {
+      "id": "wheel-rear-left",
+      "knowledge_id": "wheel-rear-left",
+      "model_object": "wheel-rear-left",
+      "title": "后左车轮与轮胎",
+      "english_name": "WHEEL & TIRE",
+      "system_id": "chassis",
+      "description": "车轮总成包括轮辋与轮胎，承担车辆与路面之间的接触、承载和力的传递。",
+      "related_ids": [
+        "brake-disc-rear-left",
+        "suspension-rear-left"
+      ],
+      "tags": [
+        "轮辋",
+        "轮胎",
+        "路面接触"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.314062386751175,
+        0.5537589564919472,
+        0.9846134185791016
+      ],
+      "exploded_offset": [
+        0.16,
+        0,
+        0.75
+      ]
+    },
+    {
+      "id": "brake-disc-rear-right",
+      "knowledge_id": "brake-disc-rear-right",
+      "model_object": "brake-disc-rear-right",
+      "title": "后右制动盘",
+      "english_name": "BRAKE DISC",
+      "system_id": "chassis",
+      "description": "摩擦制动部件，与制动钳及摩擦片共同产生制动力矩。",
+      "related_ids": [
+        "brake-caliper-rear-right",
+        "brake-actuator"
+      ],
+      "tags": [
+        "摩擦制动",
+        "机械结构"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.3140321373939514,
+        0.5538020879030228,
+        -0.9360373914241791
+      ],
+      "exploded_offset": [
+        0.16,
+        0.03,
+        -0.5
+      ]
+    },
+    {
+      "id": "brake-caliper-rear-right",
+      "knowledge_id": "brake-caliper-rear-right",
+      "model_object": "brake-caliper-rear-right",
+      "title": "后右制动钳",
+      "english_name": "BRAKE CALIPER",
+      "system_id": "chassis",
+      "description": "通过摩擦片夹持制动盘，参与车轮摩擦制动。外部形状为简化示意。",
+      "related_ids": [
+        "brake-disc-rear-right",
+        "brake-actuator"
+      ],
+      "tags": [
+        "制动执行"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.4309670329093933,
+        0.44608864188194275,
+        -0.9389395117759705
+      ],
+      "exploded_offset": [
+        0.25,
+        0.14,
+        -0.55
+      ]
+    },
+    {
+      "id": "wheel-rear-right",
+      "knowledge_id": "wheel-rear-right",
+      "model_object": "wheel-rear-right",
+      "title": "后右车轮与轮胎",
+      "english_name": "WHEEL & TIRE",
+      "system_id": "chassis",
+      "description": "车轮总成包括轮辋与轮胎，承担车辆与路面之间的接触、承载和力的传递。",
+      "related_ids": [
+        "brake-disc-rear-right",
+        "suspension-rear-right"
+      ],
+      "tags": [
+        "轮辋",
+        "轮胎",
+        "路面接触"
+      ],
+      "exterior": false,
+      "assembled_position": [
+        1.3140623569488525,
+        0.5537590086460114,
+        -0.9842093884944916
+      ],
+      "exploded_offset": [
+        0.16,
+        0,
+        -0.75
+      ]
+    }
+  ],
+  "model_version": "2.0",
+  "geometry_assets": [
+    {
+      "title": "Car Concept",
+      "creator": "Eric Chadwick / Darmstadt Graphics Group GmbH (2024)",
+      "original_model": "Unity Fan (public-domain source)",
+      "license": "CC BY 4.0",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept",
+      "changes": "车漆及内饰材质调整；移除 Engine、Axles、车牌与方向盘徽标；按功能部件重组；加入通用纯电内部系统。"
+    }
+  ],
+  "previous_id_aliases": {
+    "rear-door-left": "tailgate",
+    "rear-door-right": "tailgate"
+  },
+  "source_objects_excluded": [
+    "Engine",
+    "License_Plate",
+    "InteriorSteeringEmblem",
+    "Axles"
+  ]
+}

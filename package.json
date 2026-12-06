@@ -1,0 +1,8 @@
+{
+  "name":"zhiwei-independent-demo",
+  "version":"2.6.0",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=24 <25"},
+  "scripts":{"start":"node server.mjs","check":"node --check server.mjs && node scripts/check-app.mjs","check:publish":"node scripts/check-publish.mjs","test":"node --test tests/*.test.mjs"}
+}

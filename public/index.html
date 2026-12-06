@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN" data-palette="titanium"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="icon" href="data:,"><title>知维 · 模型大厅</title><link rel="stylesheet" href="./theme-tokens.css"><link rel="stylesheet" href="./portal.css"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./collection.css"><link rel="stylesheet" href="./guide-layout.css"><link rel="stylesheet" href="./titanium.css"></head>
+<body class="portal"><header class="exhibit-nav">
+  <a href="./studio.html" class="brand" aria-label="返回知维首页">知维</a>
+  <nav aria-label="主导航"><a href="./index.html#hall" aria-current="page">模型大厅</a><a href="./explorer.html">三维探索</a><a href="./route.html">学习路线</a></nav>
+  <div class="utilities"><button type="button" class="guide-entry" data-global-guide aria-haspopup="dialog" aria-label="问刘看山"><span aria-hidden="true">✦</span><span class="guide-name">问刘看山</span></button>
+    <button data-appearance aria-label="外观设置" title="外观设置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 3.3a8.7 8.7 0 0 1 0 17.4Z" fill="currentColor" stroke="none"/></svg></button>
+    <button data-profile aria-label="我的学习记录" title="我的学习记录"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.8"/><path d="M6.4 18.4a6.1 6.1 0 0 1 11.2 0"/></svg><span hidden class="visitor-label">我的</span></button>
+  </div>
+</header>
+<main id="entry" class="entry"><section class="login-world"><div class="world-caption">知维 / 立体知识图谱</div><h1>走进结构，<br>读懂原理。</h1><canvas id="ribbon" aria-hidden="true"></canvas><div class="world-tags"><span>三维探索</span><span>知识共建</span></div><div class="color-signature" aria-hidden="true"></div></section>
+<section class="entry-form"><form><h2>让好奇心，有迹可循。</h2><p>使用知乎账号，和刘看山一起探索。</p><a class="zhihu-signin" href="/auth/zhihu/start?returnTo=%2Findex.html%23hall">使用知乎账号登录</a><a class="guest" href="#hall">先逛一逛</a></form></section></main>
+<main id="hall" class="collection" hidden>
+<section class="showroom"><img src="./assets/hall.webp" alt="首页影片中的银色双电机纯电概念车"><video class="hall-film" muted loop playsinline preload="metadata" poster="./assets/hall.webp" src="./studio/shenzhen-drive.mp4" aria-hidden="true"></video><button id="hallMotion" class="hall-motion" type="button" aria-label="播放汽车动态封面">播放影片</button><div class="showroom-copy"><small>模型大厅</small><h1>双电机<br>纯电概念车</h1><a class="action-link" href="./explorer.html">进入三维探索 ↗</a></div><div class="showroom-facts"><span><b>8</b> 个系统</span><span><b>122</b> 个部件</span></div></section>
+<section class="section-wrap collection-overview"><div><h2>按系统探索</h2><p>选一个系统，直接查看它在车上的位置、结构和关联部件。</p></div><div id="systemIndex" class="system-index"></div></section>
+<section class="section-wrap route-strip"><div><small>学习路线 · 3 步</small><h2>一次充电变慢，牵动哪些系统？</h2></div><a class="text-link" href="./route.html">查看学习路线 →</a></section></main>
+<script type="module" src="./appearance.js"></script><script type="module" src="./profile.js"></script><script type="module" src="./portal.js"></script><script type="module" src="./hall-index.js"></script><script type="module" src="./global-guide.js"></script><script type="module" src="./hall-motion.js"></script></body></html>

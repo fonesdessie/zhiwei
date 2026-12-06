@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN" data-palette="titanium"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="data:,">
+<title>知维 · 动态展厅</title>
+<link rel="stylesheet" href="./theme-tokens.css"><link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./studio/studio.css?v=exhibit">
+<link rel="stylesheet" href="./guide-layout.css"><link rel="stylesheet" href="./titanium.css"></head><body>
+<header class="nav">
+  <a href="./index.html#hall" class="brand" aria-label="知维模型大厅">知维</a>
+  <nav aria-label="主导航"><a href="./index.html#hall">模型大厅</a><a href="./explorer.html">三维探索</a><a href="./route.html">学习路线</a></nav>
+  <div class="utilities"><button type="button" class="guide-entry" data-global-guide aria-haspopup="dialog" aria-label="问刘看山"><span aria-hidden="true">✦</span><span class="guide-name">问刘看山</span></button>
+    <button data-appearance aria-label="外观设置" title="外观设置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 3.3a8.7 8.7 0 0 1 0 17.4Z" fill="currentColor" stroke="none"/></svg></button>
+    <button data-profile aria-label="我的学习记录" title="我的学习记录"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.8"/><path d="M6.4 18.4a6.1 6.1 0 0 1 11.2 0"/></svg><span hidden class="visitor-label">我的</span></button>
+  </div>
+</header>
+<main class="exhibit">
+  <div class="stage-film"><video muted loop playsinline preload="auto" poster="./studio/shenzhen-drive.jpg?drive=aligned" src="./studio/shenzhen-drive.mp4?drive=aligned" aria-hidden="true"></video>
+  </div>
+  <section class="hero-copy"><h1>透过车身，看见动力</h1><p>探索 8 大系统与 122 个部件</p>
+    <div class="hero-actions"><a href="./explorer.html">进入三维探索</a></div>
+  </section>
+  <button id="motion" type="button" aria-label="播放影片" title="播放影片"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="m7 4 13 8-13 8z"/><path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+</main>
+<script type="module" src="./appearance.js"></script><script type="module" src="./profile.js"></script><script type="module" src="./studio/studio.js?v=exhibit"></script>
+<script type="module" src="./global-guide.js"></script></body></html>
+

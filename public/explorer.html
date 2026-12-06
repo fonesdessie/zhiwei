@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-palette="titanium">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1423">
+  <meta name="description" content="知维新能源汽车三维结构探索。旋转、拆解整车，悬停部件缩略图，发现每一个零件的位置与作用。">
+  <title>知维 · 新能源汽车结构探索</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%230081ff'/%3E%3Cpath d='m24 9 14 8v15l-14 8-14-8V17zM10 17l14 8 14-8M24 25v15' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./theme-tokens.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./knowledge.css">
+  <link rel="stylesheet" href="./community.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+<link rel="stylesheet" href="./theme.css"><link rel="stylesheet" href="./collection.css"><link rel="stylesheet" href="./explorer-layout.css"><link rel="stylesheet" href="./power-lesson.css">
+<script>if(new URLSearchParams(location.search).get('view')==='layers' && !['system','mode','part','step','card','desk','flow','source'].some(key=>new URLSearchParams(location.search).has(key)))document.documentElement.classList.add('power-opening')</script><link rel="stylesheet" href="./guide-layout.css"><link rel="stylesheet" href="./titanium.css"><link rel="stylesheet" href="./explorer-polish.css"><link rel="stylesheet" href="./learning-enhancements.css"><link rel="stylesheet" href="./explorer-split.css"></head>
+<body class="explorer-page">
+  <header class="exhibit-nav">
+  <a href="./studio.html" class="brand" aria-label="返回知维首页">知维</a>
+  <nav aria-label="主导航"><a href="./index.html#hall">模型大厅</a><a href="./explorer.html" aria-current="page">三维探索</a><a href="./route.html">学习路线</a></nav>
+  <div class="utilities"><button type="button" class="guide-entry" data-global-guide aria-haspopup="dialog" aria-label="问刘看山"><span aria-hidden="true">✦</span><span class="guide-name">问刘看山</span></button>
+    <button data-appearance aria-label="外观设置" title="外观设置"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 3.3a8.7 8.7 0 0 1 0 17.4Z" fill="currentColor" stroke="none"/></svg></button>
+    <button data-profile aria-label="我的学习记录" title="我的学习记录"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="9" r="2.8"/><path d="M6.4 18.4a6.1 6.1 0 0 1 11.2 0"/></svg><span hidden class="visitor-label">我的</span></button>
+  </div>
+</header>
+<main id="powerLesson" class="power-lesson">
+  <section class="power-hero" aria-labelledby="power-title">
+    <div class="power-copy"><p class="power-kicker">三维探索 · 整车结构</p>
+      <h1 id="power-title">从车上找到它</h1>
+      <p class="power-lead">转动车身，点选标记查看部件。也可以直接向刘看山提问，从一个问题开始探索。</p>
+      <button type="button" class="hero-ask" data-global-guide>✦ 问刘看山</button> <a class="power-watch" href="?flow=1"><span aria-hidden="true">▶</span>查看动力传递过程</a>
+    </div>
+    <div class="power-visual"><img src="./assets/power-vehicle.webp" alt="车身与下方的动力电池包分层展示" class="power-poster"><div id="powerMount"></div></div>
+    <div class="power-foot"><a href="?system=drive">系统目录　/　电驱动系统</a>
+      <nav aria-label="模型展示方式"><a href="?mode=0">整车</a><strong>分层观察</strong><a href="?mode=2">部件图谱</a></nav>
+    </div>
+  </section>
+  <section class="power-catalog" aria-labelledby="chain-title">
+    <div class="power-heading"><h2 id="chain-title">认识动力链上的部件</h2><p>选择一个部件，查看它在车上的位置和作用。</p></div>
+    <div class="power-directory"><div class="power-parts">
+      <a href="?flow=1"><img src="./assets/power-pack.webp" alt=""><strong>动力电池包</strong><span>储存电能</span></a>
+      <a href="?system=drive&amp;part=front-inverter"><img src="./assets/power-inverter.webp" alt=""><strong>逆变器</strong><span>将直流电转换为交流电</span></a>
+      <a href="?system=drive&amp;part=front-motor"><img src="./assets/power-motor.webp" alt=""><strong>驱动电机</strong><span>将电能转换为机械能</span></a>
+    </div><nav class="power-links" aria-label="继续探索"><span>继续探索</span>
+      <a href="?system=energy">动力电池与能源 <i aria-hidden="true">↗</i></a><a href="?system=chassis">底盘与行驶系统 <i aria-hidden="true">↗</i></a><a href="?mode=2">浏览全部系统 <i aria-hidden="true">→</i></a>
+    </nav></div>
+  </section>
+</main>
+
+  <main class="workspace">
+    <aside class="systems-panel" aria-label="系统筛选">
+      <details id="systemMenu"><summary>系统目录 <span id="activeSystem">整车全部系统</span></summary><div class="system-flyout"><nav id="systemList" class="system-list" aria-label="车辆系统"></nav><div class="model-source"><a href="./model-map.json" id="mappingLink" download>部件数据</a> · <a href="./assets/CREDITS.md" target="_blank" rel="noopener">模型来源</a></div></div></details>
+      <a class="layers-link" href="?view=layers">分层观察 ↗</a>
+      <div class="search-wrap"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="partSearch" type="search" placeholder="搜索部件 / BMS" aria-label="搜索部件"></div>
+    </aside>
+    <section class="explorer">
+      <div class="stage" id="stage">
+        <div id="viewport" aria-label="新能源汽车三维交互模型"></div>
+        <div class="exhibit-caption"><span>STRUCTURE EXPLORER</span><h1>透过结构，看懂动力。</h1><p>转动车身 · 探索部件 · 连接知识</p></div>
+        <div class="stage-top"><div class="breadcrumb"><span>三维探索</span><span class="slash">/</span><button id="structureTitle">整体结构</button></div><div class="stage-badges"><span class="schematic-badge">双电机纯电概念车</span><span id="visibleCount">正在建立模型</span></div></div>
+        <div class="view-controls" role="group" aria-label="视图模式"><button data-mode="0" class="active" aria-pressed="true">整车</button><button data-mode="1" aria-pressed="false">结构展开</button><button data-mode="2" aria-pressed="false">部件图谱</button></div>
+        <div class="inspector-actions header-actions"><button id="inspectorToggle" aria-controls="partInspector" aria-expanded="false">部件与知识</button><button id="helpButton" class="icon-button" aria-label="操作说明" title="操作说明">?</button><button id="exportButton" class="outline-button">导出</button><div class="export-menu" id="exportMenu" hidden><button id="exportGLB">下载 GLB 三维模型</button><button id="exportJSON">下载部件与知识映射</button><button id="exportImage">保存当前视图</button></div></div><div class="stage-toolbar"><button id="shellToggle" aria-pressed="false" title="隐藏或显示车身外壳"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9"/></svg><span>隐藏外壳</span></button><button id="ghostToggle" aria-pressed="false" title="透视外壳"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>透视</span></button><button id="resetView" title="重置视角 R"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg><span>复位</span></button><button id="topView" title="俯视"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8v8H8z"/></svg><span>俯视</span></button></div>
+        <div id="partLabel" class="part-label" hidden><span class="label-dot"></span><div><strong></strong><small></small></div></div>
+        <div class="stage-bottom"><div class="gesture-hint"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 3v6"/></svg><span>拖动旋转 · 滚轮缩放 · 点击部件</span></div><button id="cycleMode" class="primary-button"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>展开整车结构</span><kbd>空格</kbd></button><div class="view-note"><span id="modeDescription">ASSEMBLED VIEW</span><small>前方 <span class="direction-line"></span> FRONT</small></div></div>
+        <div id="loading" class="loading"><div class="loading-orbit"></div><strong>正在构建你的知识世界</strong><span>准备整车结构与部件缩略图</span></div>
+        <div id="webglError" class="error-card" hidden><h2>三维视图暂时无法启动</h2><p>请使用支持 WebGL 2 的浏览器，并启用硬件加速。部件名称与说明仍可在图谱中查看。</p><button id="fallbackAtlas">查看部件图谱</button></div>
+      </div>
+      <section class="atlas" id="atlas" aria-label="部件缩略图图谱" hidden><div class="atlas-heading"><div><strong>部件图谱</strong><span id="atlasCount"></span></div><p>悬停定位 · 点击查看 · 双击聚焦</p><button id="closeAtlas" class="icon-button" aria-label="收起部件图谱">×</button></div><div id="partGrid" class="part-grid"></div><div id="emptyResults" class="empty-results" hidden>没有找到匹配部件。试试“电池”“电机”或“传感器”。</div></section>
+    </section>
+    <div id="inspectorResizer" role="separator" aria-orientation="vertical" aria-controls="partInspector" aria-label="调整知识侧栏宽度" aria-valuemin="320" aria-valuemax="760" aria-valuenow="380" tabindex="-1" title="左右拖动调整宽度；双击恢复默认；方向键可微调"><span aria-hidden="true"></span></div><aside id="partInspector" class="detail-panel" aria-label="部件信息"><div class="detail-top"><span class="eyebrow">部件与知识</span><span id="detailBadge" class="detail-badge">整车概览</span><button id="mobileDetailClose" class="icon-button detail-close" aria-label="关闭部件说明">×</button></div><div id="inspectorScroll" class="inspector-scroll" tabindex="0" aria-label="部件详情与知识内容"><div id="detailContent"></div><div class="companion"><svg viewBox="0 0 70 76" aria-hidden="true"><path d="m17 29-4-21 19 13 17-10 7 20c16 22 2 37-18 37C14 69 4 52 17 29" fill="#eff5fa"/><path d="m16 13 5 14 8-4m19-6-10 8 12 4" fill="#cedce9"/><ellipse cx="23" cy="37" rx="8" ry="7" fill="#101925"/><circle cx="40" cy="34" r="2.2" fill="#182639"/><path d="M21 54q18 9 33-2l-2 10q-17 8-32-1" fill="#71dbde"/><path d="m41 61 5 13 8-3-6-13" fill="#71dbde"/></svg><div><strong>跟着好奇心，继续探索。</strong><p id="companionHint">先点击“展开整车结构”，看看外壳下面藏着什么。</p></div></div></div></aside>
+  </main>
+  <footer class="app-footer"><span>从看得见，到看得懂。</span><span id="modelStats">本地三维渲染 · 无需登录</span><span>知维 · 交互模型原型</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="helpDialog"><button id="closeHelp" class="dialog-close" aria-label="关闭说明">×</button><span class="eyebrow">A WORLD YOU CAN EXPLORE</span><h2>把一辆车，慢慢拆开。</h2><p>点击展开按钮，依次切换整车、结构展开和部件图谱。</p><div class="help-steps"><div><strong>拖动与滚动</strong><span>左键旋转，右键平移，滚轮缩放。</span></div><div><strong>悬停与点选</strong><span>悬停下方缩略图，让对应部件发光；点击查看名称、作用和关联部件。</span></div><div><strong>筛选与定位</strong><span>从上方目录选择系统或搜索部件，右侧“聚焦部件”可拉近观察。</span></div></div><p class="help-note">快捷键：空格切换结构，R 复位，Esc 取消选择。模型为通用纯电架构的教学示意。</p><button id="startExploring" class="primary-button">开始探索</button></dialog>
+  <script type="module" src="./appearance.js"></script><script type="module" src="./profile.js"></script><script type="module" src="./app.js"></script>
+<script type="module" src="./global-guide.js"></script><script type="module" src="./explorer-split.js"></script></body>
+</html>

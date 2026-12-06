@@ -1,0 +1,188 @@
+/* Keep the knowledge panel in the same layout row as the complete model area. */
+:root[data-palette] .explorer-page .workspace:has(#systemMenu) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: 0;
+  align-items: stretch;
+}
+:root[data-palette] .explorer-page .workspace:has(#systemMenu) > .systems-panel {
+  grid-row: 1;
+  grid-column: 1 / -1;
+}
+:root[data-palette] .explorer-page .workspace:has(#systemMenu) > .explorer {
+  grid-row: 2;
+  grid-column: 1;
+  margin: 0;
+  min-width: 0;
+  min-height: 0;
+  container: model-panel / inline-size;
+}
+:root[data-palette] .explorer-page .workspace:has(#systemMenu) .stage {
+  min-height: 0;
+}
+:root[data-palette] .explorer-page .workspace:has(#systemMenu) .atlas {
+  max-height: 45%;
+}
+#partInspector {
+  overflow: hidden;
+}
+#partInspector > .detail-top {
+  position: relative;
+  top: auto;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 16px 18px;
+}
+#partInspector > .inspector-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  padding: 18px 16px 20px 18px;
+}
+#partInspector > .inspector-scroll:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -3px;
+}
+#inspectorResizer {
+  display: none;
+}
+@media (min-width: 801px) {
+  :root[data-palette] .explorer-page .workspace:has(#partInspector.inspector-open) {
+    grid-template-columns: minmax(0, 1fr) 16px var(--inspector-width, 380px);
+  }
+  #partInspector.inspector-open {
+    display: flex;
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    grid-column: 3;
+    align-self: stretch;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 18px;
+    z-index: 19;
+    box-shadow: 0 8px 24px #0714211c;
+  }
+  .workspace:has(#partInspector.inspector-open) > #inspectorResizer {
+    display: flex;
+    grid-row: 2;
+    grid-column: 2;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    z-index: 20;
+    outline: 0;
+  }
+  #inspectorResizer::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    top: 16px;
+    bottom: 16px;
+    border-radius: 2px;
+    background: var(--border);
+  }
+  #inspectorResizer > span {
+    position: relative;
+    width: 6px;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--muted) 55%, var(--surface));
+    box-shadow: 0 0 0 3px var(--bg);
+  }
+  #inspectorResizer:is(:hover, :focus-visible, [data-dragging])::before,
+  #inspectorResizer:is(:hover, :focus-visible, [data-dragging]) > span {
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
+  }
+  #inspectorResizer:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: -2px;
+    border-radius: 7px;
+  }
+  #inspectorResizer::after {
+    content: attr(data-width) ' px';
+    position: absolute;
+    top: calc(50% + 38px);
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    font: 12px/1.5 var(--font, system-ui);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+  #inspectorResizer:is(:hover, :focus-visible, [data-dragging])::after {
+    opacity: 1;
+  }
+}
+@media (max-width: 800px) {
+  #partInspector.inspector-open {
+    position: fixed;
+    inset: auto 8px 8px;
+    width: calc(100% - 16px);
+    height: min(640px, 65dvh);
+    max-height: 65dvh;
+    padding: 0;
+    border-radius: 18px;
+    z-index: 43;
+  }
+}
+/* Adapt to the actual model width after dragging, not just the window width. */
+@container model-panel (max-width: 620px) {
+  :root[data-palette] .explorer-page .workspace:has(#systemMenu) .exhibit-caption,
+  :root[data-palette] .explorer-page .workspace:has(#systemMenu) .stage-bottom,
+  :root[data-palette] .explorer-page .workspace:has(#systemMenu) .schematic-badge {
+    display: none;
+  }
+  :root[data-palette] .explorer-page .workspace:has(#systemMenu) .stage .view-controls {
+    top: 52px;
+    left: 12px;
+    transform: none;
+    gap: 0;
+  }
+  :root[data-palette] .explorer-page .workspace:has(#systemMenu) .inspector-actions {
+    top: 106px;
+    right: 12px;
+  }
+  :root[data-palette] .explorer-page .workspace:has(#systemMenu) .stage .stage-toolbar {
+    display: flex;
+    flex-direction: row;
+    top: auto;
+    bottom: 14px;
+    right: 12px;
+    padding: 4px;
+    gap: 3px;
+    border-radius: 12px;
+  }
+  :root[data-palette] .explorer-page .workspace:has(#systemMenu) .stage .stage-toolbar button {
+    width: 40px;
+    height: 42px;
+  }
+}
+body.resizing-inspector,
+body.resizing-inspector * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+body.resizing-inspector .workspace * {
+  transition: none !important;
+}

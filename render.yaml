@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: zhiwei-explorer
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm run check
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: ZHIHU_OAUTH_APP_ID
+        value: "1468"
+      - key: ZHIHU_OAUTH_APP_KEY
+        sync: false
+      - key: ZHIHU_ACCESS_SECRET
+        sync: false

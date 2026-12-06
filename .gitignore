@@ -1,0 +1,17 @@
+.env*
+!.env.example
+data/
+outputs/
+node_modules/
+*.zip
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+*.p12
+*.pfx
+.wrangler/
+.sites-runtime/
+.DS_Store
+Thumbs.db
